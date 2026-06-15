@@ -7,7 +7,17 @@ declare global {
         id: string;
         email: string;
         name: string;
+        role: {
+          id: string;
+          name: string;
+          } | null;
+          permissions: {
+            id: string;
+            name: string;
+          }[]
       };
     }
   }
 }
+
+export {};

@@ -31,11 +31,16 @@ export const authenticate =  async (req: Request,res: Response,next: NextFunctio
       if (user.status !== "ACTIVE") {
         throw new ApiError(403,"Account inactive");
       }
-
+     const permissions = user.role?.rolePermissions.map(rp => ({
+             id: rp.permission.id,
+             name: rp.permission.name,
+             description: rp.permission.description,}) ) ?? [];
       req.user = {
         id: user.id,
         email: user.email,
         name: user.name,
+        role:user.role ? {id: user.role?.id,name: user.role?.name}:null,
+        permissions,
       };
 
       next();

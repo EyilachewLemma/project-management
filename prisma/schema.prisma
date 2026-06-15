@@ -21,57 +21,6 @@ enum AuthProvider {
   GITHUB
   MICROSOFT
 }
-
-enum AuditAction {
-  REGISTER
-  LOGIN
-  LOGOUT
-  LOGIN_FAILED
-
-  EMAIL_VERIFIED
-
-  PASSWORD_RESET_REQUESTED
-  PASSWORD_RESET_COMPLETED
-
-  SESSION_REVOKED
-
-  WORKSPACE_CREATED
-  WORKSPACE_UPDATED
-  WORKSPACE_DELETED
-
-  MEMBER_INVITED
-  MEMBER_JOINED
-  MEMBER_REMOVED
-
-  ROLE_ASSIGNED
-  ROLE_REMOVED
-
-  PROJECT_CREATED
-  PROJECT_UPDATED
-  PROJECT_DELETED
-
-  TASK_CREATED
-  TASK_UPDATED
-  TASK_DELETED
-
-  COMMENT_CREATED
-  COMMENT_UPDATED
-  COMMENT_DELETED
-
-  FILE_UPLOADED
-  FILE_DELETED
-}
-enum ResourceType {
-  USER
-  WORKSPACE
-  PROJECT
-  TASK
-  COMMENT
-  ROLE
-  INVITATION
-  FILE
-  SESSION
-}
 enum WorkspaceRole {
   ADMIN
   MEMBER
@@ -324,35 +273,20 @@ model AuditLog {
   id String @id @default(uuid())
 
   workspaceId String?
-
-  userId String?
-
-  action AuditAction
-
-  resourceType ResourceType
-
-  resourceId String?
-
+  userId String? // the user who performed the action
+  action String
+  resourceType String
+  resourceId String? // the resource that was affected by the action
   resourceName String?
-
   success Boolean @default(true)
-
   ipAddress String?
-
   userAgent String?
-
   metadata Json?
-
   oldValues Json?
-
   newValues Json?
-
   createdAt DateTime @default(now())
-
   workspace Workspace? @relation(fields: [workspaceId],references: [id],onDelete: Cascade)
-
   user User? @relation(fields: [userId],references: [id],onDelete: SetNull)
-
   @@index([workspaceId])
 
   @@index([userId])
@@ -364,28 +298,18 @@ model AuditLog {
 
 model Role {
   id String @id @default(uuid())
-
-  workspaceId String
-
-  name String
-
+  workspaceId String?
+  name String @unique
   description String?
   users User[]
-  isSystem Boolean @default(false)
-
+  isSystem Boolean @default(false) // system roles cannot be deleted or modified and has not restricted by permissions
   createdAt DateTime @default(now())
-
   updatedAt DateTime @updatedAt
   deletedAt DateTime?
-
   deletedById String?
-
-  workspace Workspace @relation(fields: [workspaceId],references: [id],onDelete: Cascade)
-
+  workspace Workspace? @relation(fields: [workspaceId],references: [id],onDelete: Cascade)
   members WorkspaceMember[]
-
-  permissions RolePermission[]
-   
+  rolePermissions RolePermission[]   
   @@unique([workspaceId, name])
 
   @@index([workspaceId])

@@ -1,6 +1,7 @@
 import nodemailer from "nodemailer";
 
 import { env } from "../config/env";
+import { logger } from "../config/logger";
 
 class EmailService {
   private transporter = nodemailer.createTransport({
@@ -18,12 +19,8 @@ class EmailService {
        }
  async verifyConnection() {
   await this.transporter.verify();
-
-  console.log(
-    "SMTP connection established"
-  );
+logger.info("SMTP connection established");
 }
 }
 
-export const emailService =
-  new EmailService();
+export const emailService = new EmailService();

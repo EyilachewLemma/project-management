@@ -189,54 +189,6 @@ export const AuthProvider: {
 export type AuthProvider = (typeof AuthProvider)[keyof typeof AuthProvider]
 
 
-export const AuditAction: {
-  REGISTER: 'REGISTER',
-  LOGIN: 'LOGIN',
-  LOGOUT: 'LOGOUT',
-  LOGIN_FAILED: 'LOGIN_FAILED',
-  EMAIL_VERIFIED: 'EMAIL_VERIFIED',
-  PASSWORD_RESET_REQUESTED: 'PASSWORD_RESET_REQUESTED',
-  PASSWORD_RESET_COMPLETED: 'PASSWORD_RESET_COMPLETED',
-  SESSION_REVOKED: 'SESSION_REVOKED',
-  WORKSPACE_CREATED: 'WORKSPACE_CREATED',
-  WORKSPACE_UPDATED: 'WORKSPACE_UPDATED',
-  WORKSPACE_DELETED: 'WORKSPACE_DELETED',
-  MEMBER_INVITED: 'MEMBER_INVITED',
-  MEMBER_JOINED: 'MEMBER_JOINED',
-  MEMBER_REMOVED: 'MEMBER_REMOVED',
-  ROLE_ASSIGNED: 'ROLE_ASSIGNED',
-  ROLE_REMOVED: 'ROLE_REMOVED',
-  PROJECT_CREATED: 'PROJECT_CREATED',
-  PROJECT_UPDATED: 'PROJECT_UPDATED',
-  PROJECT_DELETED: 'PROJECT_DELETED',
-  TASK_CREATED: 'TASK_CREATED',
-  TASK_UPDATED: 'TASK_UPDATED',
-  TASK_DELETED: 'TASK_DELETED',
-  COMMENT_CREATED: 'COMMENT_CREATED',
-  COMMENT_UPDATED: 'COMMENT_UPDATED',
-  COMMENT_DELETED: 'COMMENT_DELETED',
-  FILE_UPLOADED: 'FILE_UPLOADED',
-  FILE_DELETED: 'FILE_DELETED'
-};
-
-export type AuditAction = (typeof AuditAction)[keyof typeof AuditAction]
-
-
-export const ResourceType: {
-  USER: 'USER',
-  WORKSPACE: 'WORKSPACE',
-  PROJECT: 'PROJECT',
-  TASK: 'TASK',
-  COMMENT: 'COMMENT',
-  ROLE: 'ROLE',
-  INVITATION: 'INVITATION',
-  FILE: 'FILE',
-  SESSION: 'SESSION'
-};
-
-export type ResourceType = (typeof ResourceType)[keyof typeof ResourceType]
-
-
 export const WorkspaceRole: {
   ADMIN: 'ADMIN',
   MEMBER: 'MEMBER'
@@ -374,14 +326,6 @@ export const AccountStatus: typeof $Enums.AccountStatus
 export type AuthProvider = $Enums.AuthProvider
 
 export const AuthProvider: typeof $Enums.AuthProvider
-
-export type AuditAction = $Enums.AuditAction
-
-export const AuditAction: typeof $Enums.AuditAction
-
-export type ResourceType = $Enums.ResourceType
-
-export const ResourceType: typeof $Enums.ResourceType
 
 export type WorkspaceRole = $Enums.WorkspaceRole
 
@@ -3994,13 +3938,13 @@ export namespace Prisma {
   export type RoleCountOutputType = {
     users: number
     members: number
-    permissions: number
+    rolePermissions: number
   }
 
   export type RoleCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     users?: boolean | RoleCountOutputTypeCountUsersArgs
     members?: boolean | RoleCountOutputTypeCountMembersArgs
-    permissions?: boolean | RoleCountOutputTypeCountPermissionsArgs
+    rolePermissions?: boolean | RoleCountOutputTypeCountRolePermissionsArgs
   }
 
   // Custom InputTypes
@@ -4031,7 +3975,7 @@ export namespace Prisma {
   /**
    * RoleCountOutputType without action
    */
-  export type RoleCountOutputTypeCountPermissionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type RoleCountOutputTypeCountRolePermissionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: RolePermissionWhereInput
   }
 
@@ -11919,8 +11863,8 @@ export namespace Prisma {
     id: string | null
     workspaceId: string | null
     userId: string | null
-    action: $Enums.AuditAction | null
-    resourceType: $Enums.ResourceType | null
+    action: string | null
+    resourceType: string | null
     resourceId: string | null
     resourceName: string | null
     success: boolean | null
@@ -11933,8 +11877,8 @@ export namespace Prisma {
     id: string | null
     workspaceId: string | null
     userId: string | null
-    action: $Enums.AuditAction | null
-    resourceType: $Enums.ResourceType | null
+    action: string | null
+    resourceType: string | null
     resourceId: string | null
     resourceName: string | null
     success: boolean | null
@@ -12084,8 +12028,8 @@ export namespace Prisma {
     id: string
     workspaceId: string | null
     userId: string | null
-    action: $Enums.AuditAction
-    resourceType: $Enums.ResourceType
+    action: string
+    resourceType: string
     resourceId: string | null
     resourceName: string | null
     success: boolean
@@ -12212,8 +12156,8 @@ export namespace Prisma {
       id: string
       workspaceId: string | null
       userId: string | null
-      action: $Enums.AuditAction
-      resourceType: $Enums.ResourceType
+      action: string
+      resourceType: string
       resourceId: string | null
       resourceName: string | null
       success: boolean
@@ -12651,8 +12595,8 @@ export namespace Prisma {
     readonly id: FieldRef<"AuditLog", 'String'>
     readonly workspaceId: FieldRef<"AuditLog", 'String'>
     readonly userId: FieldRef<"AuditLog", 'String'>
-    readonly action: FieldRef<"AuditLog", 'AuditAction'>
-    readonly resourceType: FieldRef<"AuditLog", 'ResourceType'>
+    readonly action: FieldRef<"AuditLog", 'String'>
+    readonly resourceType: FieldRef<"AuditLog", 'String'>
     readonly resourceId: FieldRef<"AuditLog", 'String'>
     readonly resourceName: FieldRef<"AuditLog", 'String'>
     readonly success: FieldRef<"AuditLog", 'Boolean'>
@@ -13278,7 +13222,7 @@ export namespace Prisma {
 
   export type RoleGroupByOutputType = {
     id: string
-    workspaceId: string
+    workspaceId: string | null
     name: string
     description: string | null
     isSystem: boolean
@@ -13316,9 +13260,9 @@ export namespace Prisma {
     deletedAt?: boolean
     deletedById?: boolean
     users?: boolean | Role$usersArgs<ExtArgs>
-    workspace?: boolean | WorkspaceDefaultArgs<ExtArgs>
+    workspace?: boolean | Role$workspaceArgs<ExtArgs>
     members?: boolean | Role$membersArgs<ExtArgs>
-    permissions?: boolean | Role$permissionsArgs<ExtArgs>
+    rolePermissions?: boolean | Role$rolePermissionsArgs<ExtArgs>
     _count?: boolean | RoleCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["role"]>
 
@@ -13332,7 +13276,7 @@ export namespace Prisma {
     updatedAt?: boolean
     deletedAt?: boolean
     deletedById?: boolean
-    workspace?: boolean | WorkspaceDefaultArgs<ExtArgs>
+    workspace?: boolean | Role$workspaceArgs<ExtArgs>
   }, ExtArgs["result"]["role"]>
 
   export type RoleSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -13345,7 +13289,7 @@ export namespace Prisma {
     updatedAt?: boolean
     deletedAt?: boolean
     deletedById?: boolean
-    workspace?: boolean | WorkspaceDefaultArgs<ExtArgs>
+    workspace?: boolean | Role$workspaceArgs<ExtArgs>
   }, ExtArgs["result"]["role"]>
 
   export type RoleSelectScalar = {
@@ -13363,29 +13307,29 @@ export namespace Prisma {
   export type RoleOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "workspaceId" | "name" | "description" | "isSystem" | "createdAt" | "updatedAt" | "deletedAt" | "deletedById", ExtArgs["result"]["role"]>
   export type RoleInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     users?: boolean | Role$usersArgs<ExtArgs>
-    workspace?: boolean | WorkspaceDefaultArgs<ExtArgs>
+    workspace?: boolean | Role$workspaceArgs<ExtArgs>
     members?: boolean | Role$membersArgs<ExtArgs>
-    permissions?: boolean | Role$permissionsArgs<ExtArgs>
+    rolePermissions?: boolean | Role$rolePermissionsArgs<ExtArgs>
     _count?: boolean | RoleCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type RoleIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    workspace?: boolean | WorkspaceDefaultArgs<ExtArgs>
+    workspace?: boolean | Role$workspaceArgs<ExtArgs>
   }
   export type RoleIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    workspace?: boolean | WorkspaceDefaultArgs<ExtArgs>
+    workspace?: boolean | Role$workspaceArgs<ExtArgs>
   }
 
   export type $RolePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Role"
     objects: {
       users: Prisma.$UserPayload<ExtArgs>[]
-      workspace: Prisma.$WorkspacePayload<ExtArgs>
+      workspace: Prisma.$WorkspacePayload<ExtArgs> | null
       members: Prisma.$WorkspaceMemberPayload<ExtArgs>[]
-      permissions: Prisma.$RolePermissionPayload<ExtArgs>[]
+      rolePermissions: Prisma.$RolePermissionPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
-      workspaceId: string
+      workspaceId: string | null
       name: string
       description: string | null
       isSystem: boolean
@@ -13788,9 +13732,9 @@ export namespace Prisma {
   export interface Prisma__RoleClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     users<T extends Role$usersArgs<ExtArgs> = {}>(args?: Subset<T, Role$usersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    workspace<T extends WorkspaceDefaultArgs<ExtArgs> = {}>(args?: Subset<T, WorkspaceDefaultArgs<ExtArgs>>): Prisma__WorkspaceClient<$Result.GetResult<Prisma.$WorkspacePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    workspace<T extends Role$workspaceArgs<ExtArgs> = {}>(args?: Subset<T, Role$workspaceArgs<ExtArgs>>): Prisma__WorkspaceClient<$Result.GetResult<Prisma.$WorkspacePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     members<T extends Role$membersArgs<ExtArgs> = {}>(args?: Subset<T, Role$membersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WorkspaceMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    permissions<T extends Role$permissionsArgs<ExtArgs> = {}>(args?: Subset<T, Role$permissionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RolePermissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    rolePermissions<T extends Role$rolePermissionsArgs<ExtArgs> = {}>(args?: Subset<T, Role$rolePermissionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RolePermissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -14254,6 +14198,25 @@ export namespace Prisma {
   }
 
   /**
+   * Role.workspace
+   */
+  export type Role$workspaceArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Workspace
+     */
+    select?: WorkspaceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Workspace
+     */
+    omit?: WorkspaceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WorkspaceInclude<ExtArgs> | null
+    where?: WorkspaceWhereInput
+  }
+
+  /**
    * Role.members
    */
   export type Role$membersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -14278,9 +14241,9 @@ export namespace Prisma {
   }
 
   /**
-   * Role.permissions
+   * Role.rolePermissions
    */
-  export type Role$permissionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Role$rolePermissionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
      * Select specific fields to fetch from the RolePermission
      */
@@ -40041,34 +40004,6 @@ export namespace Prisma {
 
 
   /**
-   * Reference to a field of type 'AuditAction'
-   */
-  export type EnumAuditActionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AuditAction'>
-    
-
-
-  /**
-   * Reference to a field of type 'AuditAction[]'
-   */
-  export type ListEnumAuditActionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AuditAction[]'>
-    
-
-
-  /**
-   * Reference to a field of type 'ResourceType'
-   */
-  export type EnumResourceTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ResourceType'>
-    
-
-
-  /**
-   * Reference to a field of type 'ResourceType[]'
-   */
-  export type ListEnumResourceTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ResourceType[]'>
-    
-
-
-  /**
    * Reference to a field of type 'Json'
    */
   export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
@@ -40831,8 +40766,8 @@ export namespace Prisma {
     id?: StringFilter<"AuditLog"> | string
     workspaceId?: StringNullableFilter<"AuditLog"> | string | null
     userId?: StringNullableFilter<"AuditLog"> | string | null
-    action?: EnumAuditActionFilter<"AuditLog"> | $Enums.AuditAction
-    resourceType?: EnumResourceTypeFilter<"AuditLog"> | $Enums.ResourceType
+    action?: StringFilter<"AuditLog"> | string
+    resourceType?: StringFilter<"AuditLog"> | string
     resourceId?: StringNullableFilter<"AuditLog"> | string | null
     resourceName?: StringNullableFilter<"AuditLog"> | string | null
     success?: BoolFilter<"AuditLog"> | boolean
@@ -40872,8 +40807,8 @@ export namespace Prisma {
     NOT?: AuditLogWhereInput | AuditLogWhereInput[]
     workspaceId?: StringNullableFilter<"AuditLog"> | string | null
     userId?: StringNullableFilter<"AuditLog"> | string | null
-    action?: EnumAuditActionFilter<"AuditLog"> | $Enums.AuditAction
-    resourceType?: EnumResourceTypeFilter<"AuditLog"> | $Enums.ResourceType
+    action?: StringFilter<"AuditLog"> | string
+    resourceType?: StringFilter<"AuditLog"> | string
     resourceId?: StringNullableFilter<"AuditLog"> | string | null
     resourceName?: StringNullableFilter<"AuditLog"> | string | null
     success?: BoolFilter<"AuditLog"> | boolean
@@ -40914,8 +40849,8 @@ export namespace Prisma {
     id?: StringWithAggregatesFilter<"AuditLog"> | string
     workspaceId?: StringNullableWithAggregatesFilter<"AuditLog"> | string | null
     userId?: StringNullableWithAggregatesFilter<"AuditLog"> | string | null
-    action?: EnumAuditActionWithAggregatesFilter<"AuditLog"> | $Enums.AuditAction
-    resourceType?: EnumResourceTypeWithAggregatesFilter<"AuditLog"> | $Enums.ResourceType
+    action?: StringWithAggregatesFilter<"AuditLog"> | string
+    resourceType?: StringWithAggregatesFilter<"AuditLog"> | string
     resourceId?: StringNullableWithAggregatesFilter<"AuditLog"> | string | null
     resourceName?: StringNullableWithAggregatesFilter<"AuditLog"> | string | null
     success?: BoolWithAggregatesFilter<"AuditLog"> | boolean
@@ -40932,7 +40867,7 @@ export namespace Prisma {
     OR?: RoleWhereInput[]
     NOT?: RoleWhereInput | RoleWhereInput[]
     id?: StringFilter<"Role"> | string
-    workspaceId?: StringFilter<"Role"> | string
+    workspaceId?: StringNullableFilter<"Role"> | string | null
     name?: StringFilter<"Role"> | string
     description?: StringNullableFilter<"Role"> | string | null
     isSystem?: BoolFilter<"Role"> | boolean
@@ -40941,14 +40876,14 @@ export namespace Prisma {
     deletedAt?: DateTimeNullableFilter<"Role"> | Date | string | null
     deletedById?: StringNullableFilter<"Role"> | string | null
     users?: UserListRelationFilter
-    workspace?: XOR<WorkspaceScalarRelationFilter, WorkspaceWhereInput>
+    workspace?: XOR<WorkspaceNullableScalarRelationFilter, WorkspaceWhereInput> | null
     members?: WorkspaceMemberListRelationFilter
-    permissions?: RolePermissionListRelationFilter
+    rolePermissions?: RolePermissionListRelationFilter
   }
 
   export type RoleOrderByWithRelationInput = {
     id?: SortOrder
-    workspaceId?: SortOrder
+    workspaceId?: SortOrderInput | SortOrder
     name?: SortOrder
     description?: SortOrderInput | SortOrder
     isSystem?: SortOrder
@@ -40959,17 +40894,17 @@ export namespace Prisma {
     users?: UserOrderByRelationAggregateInput
     workspace?: WorkspaceOrderByWithRelationInput
     members?: WorkspaceMemberOrderByRelationAggregateInput
-    permissions?: RolePermissionOrderByRelationAggregateInput
+    rolePermissions?: RolePermissionOrderByRelationAggregateInput
   }
 
   export type RoleWhereUniqueInput = Prisma.AtLeast<{
     id?: string
+    name?: string
     workspaceId_name?: RoleWorkspaceIdNameCompoundUniqueInput
     AND?: RoleWhereInput | RoleWhereInput[]
     OR?: RoleWhereInput[]
     NOT?: RoleWhereInput | RoleWhereInput[]
-    workspaceId?: StringFilter<"Role"> | string
-    name?: StringFilter<"Role"> | string
+    workspaceId?: StringNullableFilter<"Role"> | string | null
     description?: StringNullableFilter<"Role"> | string | null
     isSystem?: BoolFilter<"Role"> | boolean
     createdAt?: DateTimeFilter<"Role"> | Date | string
@@ -40977,14 +40912,14 @@ export namespace Prisma {
     deletedAt?: DateTimeNullableFilter<"Role"> | Date | string | null
     deletedById?: StringNullableFilter<"Role"> | string | null
     users?: UserListRelationFilter
-    workspace?: XOR<WorkspaceScalarRelationFilter, WorkspaceWhereInput>
+    workspace?: XOR<WorkspaceNullableScalarRelationFilter, WorkspaceWhereInput> | null
     members?: WorkspaceMemberListRelationFilter
-    permissions?: RolePermissionListRelationFilter
-  }, "id" | "workspaceId_name">
+    rolePermissions?: RolePermissionListRelationFilter
+  }, "id" | "name" | "workspaceId_name">
 
   export type RoleOrderByWithAggregationInput = {
     id?: SortOrder
-    workspaceId?: SortOrder
+    workspaceId?: SortOrderInput | SortOrder
     name?: SortOrder
     description?: SortOrderInput | SortOrder
     isSystem?: SortOrder
@@ -41002,7 +40937,7 @@ export namespace Prisma {
     OR?: RoleScalarWhereWithAggregatesInput[]
     NOT?: RoleScalarWhereWithAggregatesInput | RoleScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"Role"> | string
-    workspaceId?: StringWithAggregatesFilter<"Role"> | string
+    workspaceId?: StringNullableWithAggregatesFilter<"Role"> | string | null
     name?: StringWithAggregatesFilter<"Role"> | string
     description?: StringNullableWithAggregatesFilter<"Role"> | string | null
     isSystem?: BoolWithAggregatesFilter<"Role"> | boolean
@@ -43287,8 +43222,8 @@ export namespace Prisma {
 
   export type AuditLogCreateInput = {
     id?: string
-    action: $Enums.AuditAction
-    resourceType: $Enums.ResourceType
+    action: string
+    resourceType: string
     resourceId?: string | null
     resourceName?: string | null
     success?: boolean
@@ -43306,8 +43241,8 @@ export namespace Prisma {
     id?: string
     workspaceId?: string | null
     userId?: string | null
-    action: $Enums.AuditAction
-    resourceType: $Enums.ResourceType
+    action: string
+    resourceType: string
     resourceId?: string | null
     resourceName?: string | null
     success?: boolean
@@ -43321,8 +43256,8 @@ export namespace Prisma {
 
   export type AuditLogUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    action?: EnumAuditActionFieldUpdateOperationsInput | $Enums.AuditAction
-    resourceType?: EnumResourceTypeFieldUpdateOperationsInput | $Enums.ResourceType
+    action?: StringFieldUpdateOperationsInput | string
+    resourceType?: StringFieldUpdateOperationsInput | string
     resourceId?: NullableStringFieldUpdateOperationsInput | string | null
     resourceName?: NullableStringFieldUpdateOperationsInput | string | null
     success?: BoolFieldUpdateOperationsInput | boolean
@@ -43340,8 +43275,8 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     workspaceId?: NullableStringFieldUpdateOperationsInput | string | null
     userId?: NullableStringFieldUpdateOperationsInput | string | null
-    action?: EnumAuditActionFieldUpdateOperationsInput | $Enums.AuditAction
-    resourceType?: EnumResourceTypeFieldUpdateOperationsInput | $Enums.ResourceType
+    action?: StringFieldUpdateOperationsInput | string
+    resourceType?: StringFieldUpdateOperationsInput | string
     resourceId?: NullableStringFieldUpdateOperationsInput | string | null
     resourceName?: NullableStringFieldUpdateOperationsInput | string | null
     success?: BoolFieldUpdateOperationsInput | boolean
@@ -43357,8 +43292,8 @@ export namespace Prisma {
     id?: string
     workspaceId?: string | null
     userId?: string | null
-    action: $Enums.AuditAction
-    resourceType: $Enums.ResourceType
+    action: string
+    resourceType: string
     resourceId?: string | null
     resourceName?: string | null
     success?: boolean
@@ -43372,8 +43307,8 @@ export namespace Prisma {
 
   export type AuditLogUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
-    action?: EnumAuditActionFieldUpdateOperationsInput | $Enums.AuditAction
-    resourceType?: EnumResourceTypeFieldUpdateOperationsInput | $Enums.ResourceType
+    action?: StringFieldUpdateOperationsInput | string
+    resourceType?: StringFieldUpdateOperationsInput | string
     resourceId?: NullableStringFieldUpdateOperationsInput | string | null
     resourceName?: NullableStringFieldUpdateOperationsInput | string | null
     success?: BoolFieldUpdateOperationsInput | boolean
@@ -43389,8 +43324,8 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     workspaceId?: NullableStringFieldUpdateOperationsInput | string | null
     userId?: NullableStringFieldUpdateOperationsInput | string | null
-    action?: EnumAuditActionFieldUpdateOperationsInput | $Enums.AuditAction
-    resourceType?: EnumResourceTypeFieldUpdateOperationsInput | $Enums.ResourceType
+    action?: StringFieldUpdateOperationsInput | string
+    resourceType?: StringFieldUpdateOperationsInput | string
     resourceId?: NullableStringFieldUpdateOperationsInput | string | null
     resourceName?: NullableStringFieldUpdateOperationsInput | string | null
     success?: BoolFieldUpdateOperationsInput | boolean
@@ -43412,14 +43347,14 @@ export namespace Prisma {
     deletedAt?: Date | string | null
     deletedById?: string | null
     users?: UserCreateNestedManyWithoutRoleInput
-    workspace: WorkspaceCreateNestedOneWithoutRolesInput
+    workspace?: WorkspaceCreateNestedOneWithoutRolesInput
     members?: WorkspaceMemberCreateNestedManyWithoutRoleInput
-    permissions?: RolePermissionCreateNestedManyWithoutRoleInput
+    rolePermissions?: RolePermissionCreateNestedManyWithoutRoleInput
   }
 
   export type RoleUncheckedCreateInput = {
     id?: string
-    workspaceId: string
+    workspaceId?: string | null
     name: string
     description?: string | null
     isSystem?: boolean
@@ -43429,7 +43364,7 @@ export namespace Prisma {
     deletedById?: string | null
     users?: UserUncheckedCreateNestedManyWithoutRoleInput
     members?: WorkspaceMemberUncheckedCreateNestedManyWithoutRoleInput
-    permissions?: RolePermissionUncheckedCreateNestedManyWithoutRoleInput
+    rolePermissions?: RolePermissionUncheckedCreateNestedManyWithoutRoleInput
   }
 
   export type RoleUpdateInput = {
@@ -43442,14 +43377,14 @@ export namespace Prisma {
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deletedById?: NullableStringFieldUpdateOperationsInput | string | null
     users?: UserUpdateManyWithoutRoleNestedInput
-    workspace?: WorkspaceUpdateOneRequiredWithoutRolesNestedInput
+    workspace?: WorkspaceUpdateOneWithoutRolesNestedInput
     members?: WorkspaceMemberUpdateManyWithoutRoleNestedInput
-    permissions?: RolePermissionUpdateManyWithoutRoleNestedInput
+    rolePermissions?: RolePermissionUpdateManyWithoutRoleNestedInput
   }
 
   export type RoleUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    workspaceId?: StringFieldUpdateOperationsInput | string
+    workspaceId?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     isSystem?: BoolFieldUpdateOperationsInput | boolean
@@ -43459,12 +43394,12 @@ export namespace Prisma {
     deletedById?: NullableStringFieldUpdateOperationsInput | string | null
     users?: UserUncheckedUpdateManyWithoutRoleNestedInput
     members?: WorkspaceMemberUncheckedUpdateManyWithoutRoleNestedInput
-    permissions?: RolePermissionUncheckedUpdateManyWithoutRoleNestedInput
+    rolePermissions?: RolePermissionUncheckedUpdateManyWithoutRoleNestedInput
   }
 
   export type RoleCreateManyInput = {
     id?: string
-    workspaceId: string
+    workspaceId?: string | null
     name: string
     description?: string | null
     isSystem?: boolean
@@ -43487,7 +43422,7 @@ export namespace Prisma {
 
   export type RoleUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
-    workspaceId?: StringFieldUpdateOperationsInput | string
+    workspaceId?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     isSystem?: BoolFieldUpdateOperationsInput | boolean
@@ -43552,7 +43487,7 @@ export namespace Prisma {
 
   export type RolePermissionCreateInput = {
     id?: string
-    role: RoleCreateNestedOneWithoutPermissionsInput
+    role: RoleCreateNestedOneWithoutRolePermissionsInput
     permission: PermissionCreateNestedOneWithoutRolePermissionsInput
   }
 
@@ -43564,7 +43499,7 @@ export namespace Prisma {
 
   export type RolePermissionUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    role?: RoleUpdateOneRequiredWithoutPermissionsNestedInput
+    role?: RoleUpdateOneRequiredWithoutRolePermissionsNestedInput
     permission?: PermissionUpdateOneRequiredWithoutRolePermissionsNestedInput
   }
 
@@ -45868,20 +45803,6 @@ export namespace Prisma {
     _min?: NestedEnumAuthProviderFilter<$PrismaModel>
     _max?: NestedEnumAuthProviderFilter<$PrismaModel>
   }
-
-  export type EnumAuditActionFilter<$PrismaModel = never> = {
-    equals?: $Enums.AuditAction | EnumAuditActionFieldRefInput<$PrismaModel>
-    in?: $Enums.AuditAction[] | ListEnumAuditActionFieldRefInput<$PrismaModel>
-    notIn?: $Enums.AuditAction[] | ListEnumAuditActionFieldRefInput<$PrismaModel>
-    not?: NestedEnumAuditActionFilter<$PrismaModel> | $Enums.AuditAction
-  }
-
-  export type EnumResourceTypeFilter<$PrismaModel = never> = {
-    equals?: $Enums.ResourceType | EnumResourceTypeFieldRefInput<$PrismaModel>
-    in?: $Enums.ResourceType[] | ListEnumResourceTypeFieldRefInput<$PrismaModel>
-    notIn?: $Enums.ResourceType[] | ListEnumResourceTypeFieldRefInput<$PrismaModel>
-    not?: NestedEnumResourceTypeFilter<$PrismaModel> | $Enums.ResourceType
-  }
   export type JsonNullableFilter<$PrismaModel = never> =
     | PatchUndefined<
         Either<Required<JsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>,
@@ -45960,26 +45881,6 @@ export namespace Prisma {
     userAgent?: SortOrder
     createdAt?: SortOrder
   }
-
-  export type EnumAuditActionWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.AuditAction | EnumAuditActionFieldRefInput<$PrismaModel>
-    in?: $Enums.AuditAction[] | ListEnumAuditActionFieldRefInput<$PrismaModel>
-    notIn?: $Enums.AuditAction[] | ListEnumAuditActionFieldRefInput<$PrismaModel>
-    not?: NestedEnumAuditActionWithAggregatesFilter<$PrismaModel> | $Enums.AuditAction
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumAuditActionFilter<$PrismaModel>
-    _max?: NestedEnumAuditActionFilter<$PrismaModel>
-  }
-
-  export type EnumResourceTypeWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.ResourceType | EnumResourceTypeFieldRefInput<$PrismaModel>
-    in?: $Enums.ResourceType[] | ListEnumResourceTypeFieldRefInput<$PrismaModel>
-    notIn?: $Enums.ResourceType[] | ListEnumResourceTypeFieldRefInput<$PrismaModel>
-    not?: NestedEnumResourceTypeWithAggregatesFilter<$PrismaModel> | $Enums.ResourceType
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumResourceTypeFilter<$PrismaModel>
-    _max?: NestedEnumResourceTypeFilter<$PrismaModel>
-  }
   export type JsonNullableWithAggregatesFilter<$PrismaModel = never> =
     | PatchUndefined<
         Either<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
@@ -46011,11 +45912,6 @@ export namespace Prisma {
     every?: UserWhereInput
     some?: UserWhereInput
     none?: UserWhereInput
-  }
-
-  export type WorkspaceScalarRelationFilter = {
-    is?: WorkspaceWhereInput
-    isNot?: WorkspaceWhereInput
   }
 
   export type RolePermissionListRelationFilter = {
@@ -46231,6 +46127,11 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedJsonFilter<$PrismaModel>
     _max?: NestedJsonFilter<$PrismaModel>
+  }
+
+  export type WorkspaceScalarRelationFilter = {
+    is?: WorkspaceWhereInput
+    isNot?: WorkspaceWhereInput
   }
 
   export type WorkspaceMemberUserIdWorkspaceIdCompoundUniqueInput = {
@@ -48375,14 +48276,6 @@ export namespace Prisma {
     connect?: UserWhereUniqueInput
   }
 
-  export type EnumAuditActionFieldUpdateOperationsInput = {
-    set?: $Enums.AuditAction
-  }
-
-  export type EnumResourceTypeFieldUpdateOperationsInput = {
-    set?: $Enums.ResourceType
-  }
-
   export type WorkspaceUpdateOneWithoutAuditLogsNestedInput = {
     create?: XOR<WorkspaceCreateWithoutAuditLogsInput, WorkspaceUncheckedCreateWithoutAuditLogsInput>
     connectOrCreate?: WorkspaceCreateOrConnectWithoutAuditLogsInput
@@ -48465,10 +48358,12 @@ export namespace Prisma {
     deleteMany?: UserScalarWhereInput | UserScalarWhereInput[]
   }
 
-  export type WorkspaceUpdateOneRequiredWithoutRolesNestedInput = {
+  export type WorkspaceUpdateOneWithoutRolesNestedInput = {
     create?: XOR<WorkspaceCreateWithoutRolesInput, WorkspaceUncheckedCreateWithoutRolesInput>
     connectOrCreate?: WorkspaceCreateOrConnectWithoutRolesInput
     upsert?: WorkspaceUpsertWithoutRolesInput
+    disconnect?: WorkspaceWhereInput | boolean
+    delete?: WorkspaceWhereInput | boolean
     connect?: WorkspaceWhereUniqueInput
     update?: XOR<XOR<WorkspaceUpdateToOneWithWhereWithoutRolesInput, WorkspaceUpdateWithoutRolesInput>, WorkspaceUncheckedUpdateWithoutRolesInput>
   }
@@ -48585,9 +48480,9 @@ export namespace Prisma {
     deleteMany?: RolePermissionScalarWhereInput | RolePermissionScalarWhereInput[]
   }
 
-  export type RoleCreateNestedOneWithoutPermissionsInput = {
-    create?: XOR<RoleCreateWithoutPermissionsInput, RoleUncheckedCreateWithoutPermissionsInput>
-    connectOrCreate?: RoleCreateOrConnectWithoutPermissionsInput
+  export type RoleCreateNestedOneWithoutRolePermissionsInput = {
+    create?: XOR<RoleCreateWithoutRolePermissionsInput, RoleUncheckedCreateWithoutRolePermissionsInput>
+    connectOrCreate?: RoleCreateOrConnectWithoutRolePermissionsInput
     connect?: RoleWhereUniqueInput
   }
 
@@ -48597,12 +48492,12 @@ export namespace Prisma {
     connect?: PermissionWhereUniqueInput
   }
 
-  export type RoleUpdateOneRequiredWithoutPermissionsNestedInput = {
-    create?: XOR<RoleCreateWithoutPermissionsInput, RoleUncheckedCreateWithoutPermissionsInput>
-    connectOrCreate?: RoleCreateOrConnectWithoutPermissionsInput
-    upsert?: RoleUpsertWithoutPermissionsInput
+  export type RoleUpdateOneRequiredWithoutRolePermissionsNestedInput = {
+    create?: XOR<RoleCreateWithoutRolePermissionsInput, RoleUncheckedCreateWithoutRolePermissionsInput>
+    connectOrCreate?: RoleCreateOrConnectWithoutRolePermissionsInput
+    upsert?: RoleUpsertWithoutRolePermissionsInput
     connect?: RoleWhereUniqueInput
-    update?: XOR<XOR<RoleUpdateToOneWithWhereWithoutPermissionsInput, RoleUpdateWithoutPermissionsInput>, RoleUncheckedUpdateWithoutPermissionsInput>
+    update?: XOR<XOR<RoleUpdateToOneWithWhereWithoutRolePermissionsInput, RoleUpdateWithoutRolePermissionsInput>, RoleUncheckedUpdateWithoutRolePermissionsInput>
   }
 
   export type PermissionUpdateOneRequiredWithoutRolePermissionsNestedInput = {
@@ -50396,40 +50291,6 @@ export namespace Prisma {
     _min?: NestedEnumAuthProviderFilter<$PrismaModel>
     _max?: NestedEnumAuthProviderFilter<$PrismaModel>
   }
-
-  export type NestedEnumAuditActionFilter<$PrismaModel = never> = {
-    equals?: $Enums.AuditAction | EnumAuditActionFieldRefInput<$PrismaModel>
-    in?: $Enums.AuditAction[] | ListEnumAuditActionFieldRefInput<$PrismaModel>
-    notIn?: $Enums.AuditAction[] | ListEnumAuditActionFieldRefInput<$PrismaModel>
-    not?: NestedEnumAuditActionFilter<$PrismaModel> | $Enums.AuditAction
-  }
-
-  export type NestedEnumResourceTypeFilter<$PrismaModel = never> = {
-    equals?: $Enums.ResourceType | EnumResourceTypeFieldRefInput<$PrismaModel>
-    in?: $Enums.ResourceType[] | ListEnumResourceTypeFieldRefInput<$PrismaModel>
-    notIn?: $Enums.ResourceType[] | ListEnumResourceTypeFieldRefInput<$PrismaModel>
-    not?: NestedEnumResourceTypeFilter<$PrismaModel> | $Enums.ResourceType
-  }
-
-  export type NestedEnumAuditActionWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.AuditAction | EnumAuditActionFieldRefInput<$PrismaModel>
-    in?: $Enums.AuditAction[] | ListEnumAuditActionFieldRefInput<$PrismaModel>
-    notIn?: $Enums.AuditAction[] | ListEnumAuditActionFieldRefInput<$PrismaModel>
-    not?: NestedEnumAuditActionWithAggregatesFilter<$PrismaModel> | $Enums.AuditAction
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumAuditActionFilter<$PrismaModel>
-    _max?: NestedEnumAuditActionFilter<$PrismaModel>
-  }
-
-  export type NestedEnumResourceTypeWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.ResourceType | EnumResourceTypeFieldRefInput<$PrismaModel>
-    in?: $Enums.ResourceType[] | ListEnumResourceTypeFieldRefInput<$PrismaModel>
-    notIn?: $Enums.ResourceType[] | ListEnumResourceTypeFieldRefInput<$PrismaModel>
-    not?: NestedEnumResourceTypeWithAggregatesFilter<$PrismaModel> | $Enums.ResourceType
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumResourceTypeFilter<$PrismaModel>
-    _max?: NestedEnumResourceTypeFilter<$PrismaModel>
-  }
   export type NestedJsonNullableFilter<$PrismaModel = never> =
     | PatchUndefined<
         Either<Required<NestedJsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>,
@@ -50717,14 +50578,14 @@ export namespace Prisma {
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     deletedById?: string | null
-    workspace: WorkspaceCreateNestedOneWithoutRolesInput
+    workspace?: WorkspaceCreateNestedOneWithoutRolesInput
     members?: WorkspaceMemberCreateNestedManyWithoutRoleInput
-    permissions?: RolePermissionCreateNestedManyWithoutRoleInput
+    rolePermissions?: RolePermissionCreateNestedManyWithoutRoleInput
   }
 
   export type RoleUncheckedCreateWithoutUsersInput = {
     id?: string
-    workspaceId: string
+    workspaceId?: string | null
     name: string
     description?: string | null
     isSystem?: boolean
@@ -50733,7 +50594,7 @@ export namespace Prisma {
     deletedAt?: Date | string | null
     deletedById?: string | null
     members?: WorkspaceMemberUncheckedCreateNestedManyWithoutRoleInput
-    permissions?: RolePermissionUncheckedCreateNestedManyWithoutRoleInput
+    rolePermissions?: RolePermissionUncheckedCreateNestedManyWithoutRoleInput
   }
 
   export type RoleCreateOrConnectWithoutUsersInput = {
@@ -50897,8 +50758,8 @@ export namespace Prisma {
 
   export type AuditLogCreateWithoutUserInput = {
     id?: string
-    action: $Enums.AuditAction
-    resourceType: $Enums.ResourceType
+    action: string
+    resourceType: string
     resourceId?: string | null
     resourceName?: string | null
     success?: boolean
@@ -50914,8 +50775,8 @@ export namespace Prisma {
   export type AuditLogUncheckedCreateWithoutUserInput = {
     id?: string
     workspaceId?: string | null
-    action: $Enums.AuditAction
-    resourceType: $Enums.ResourceType
+    action: string
+    resourceType: string
     resourceId?: string | null
     resourceName?: string | null
     success?: boolean
@@ -51556,14 +51417,14 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deletedById?: NullableStringFieldUpdateOperationsInput | string | null
-    workspace?: WorkspaceUpdateOneRequiredWithoutRolesNestedInput
+    workspace?: WorkspaceUpdateOneWithoutRolesNestedInput
     members?: WorkspaceMemberUpdateManyWithoutRoleNestedInput
-    permissions?: RolePermissionUpdateManyWithoutRoleNestedInput
+    rolePermissions?: RolePermissionUpdateManyWithoutRoleNestedInput
   }
 
   export type RoleUncheckedUpdateWithoutUsersInput = {
     id?: StringFieldUpdateOperationsInput | string
-    workspaceId?: StringFieldUpdateOperationsInput | string
+    workspaceId?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     isSystem?: BoolFieldUpdateOperationsInput | boolean
@@ -51572,7 +51433,7 @@ export namespace Prisma {
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deletedById?: NullableStringFieldUpdateOperationsInput | string | null
     members?: WorkspaceMemberUncheckedUpdateManyWithoutRoleNestedInput
-    permissions?: RolePermissionUncheckedUpdateManyWithoutRoleNestedInput
+    rolePermissions?: RolePermissionUncheckedUpdateManyWithoutRoleNestedInput
   }
 
   export type SessionUpsertWithWhereUniqueWithoutUserInput = {
@@ -51749,8 +51610,8 @@ export namespace Prisma {
     id?: StringFilter<"AuditLog"> | string
     workspaceId?: StringNullableFilter<"AuditLog"> | string | null
     userId?: StringNullableFilter<"AuditLog"> | string | null
-    action?: EnumAuditActionFilter<"AuditLog"> | $Enums.AuditAction
-    resourceType?: EnumResourceTypeFilter<"AuditLog"> | $Enums.ResourceType
+    action?: StringFilter<"AuditLog"> | string
+    resourceType?: StringFilter<"AuditLog"> | string
     resourceId?: StringNullableFilter<"AuditLog"> | string | null
     resourceName?: StringNullableFilter<"AuditLog"> | string | null
     success?: BoolFilter<"AuditLog"> | boolean
@@ -53882,7 +53743,7 @@ export namespace Prisma {
 
   export type RolePermissionCreateWithoutPermissionInput = {
     id?: string
-    role: RoleCreateNestedOneWithoutPermissionsInput
+    role: RoleCreateNestedOneWithoutRolePermissionsInput
   }
 
   export type RolePermissionUncheckedCreateWithoutPermissionInput = {
@@ -53916,7 +53777,7 @@ export namespace Prisma {
     data: XOR<RolePermissionUpdateManyMutationInput, RolePermissionUncheckedUpdateManyWithoutPermissionInput>
   }
 
-  export type RoleCreateWithoutPermissionsInput = {
+  export type RoleCreateWithoutRolePermissionsInput = {
     id?: string
     name: string
     description?: string | null
@@ -53926,13 +53787,13 @@ export namespace Prisma {
     deletedAt?: Date | string | null
     deletedById?: string | null
     users?: UserCreateNestedManyWithoutRoleInput
-    workspace: WorkspaceCreateNestedOneWithoutRolesInput
+    workspace?: WorkspaceCreateNestedOneWithoutRolesInput
     members?: WorkspaceMemberCreateNestedManyWithoutRoleInput
   }
 
-  export type RoleUncheckedCreateWithoutPermissionsInput = {
+  export type RoleUncheckedCreateWithoutRolePermissionsInput = {
     id?: string
-    workspaceId: string
+    workspaceId?: string | null
     name: string
     description?: string | null
     isSystem?: boolean
@@ -53944,9 +53805,9 @@ export namespace Prisma {
     members?: WorkspaceMemberUncheckedCreateNestedManyWithoutRoleInput
   }
 
-  export type RoleCreateOrConnectWithoutPermissionsInput = {
+  export type RoleCreateOrConnectWithoutRolePermissionsInput = {
     where: RoleWhereUniqueInput
-    create: XOR<RoleCreateWithoutPermissionsInput, RoleUncheckedCreateWithoutPermissionsInput>
+    create: XOR<RoleCreateWithoutRolePermissionsInput, RoleUncheckedCreateWithoutRolePermissionsInput>
   }
 
   export type PermissionCreateWithoutRolePermissionsInput = {
@@ -53968,18 +53829,18 @@ export namespace Prisma {
     create: XOR<PermissionCreateWithoutRolePermissionsInput, PermissionUncheckedCreateWithoutRolePermissionsInput>
   }
 
-  export type RoleUpsertWithoutPermissionsInput = {
-    update: XOR<RoleUpdateWithoutPermissionsInput, RoleUncheckedUpdateWithoutPermissionsInput>
-    create: XOR<RoleCreateWithoutPermissionsInput, RoleUncheckedCreateWithoutPermissionsInput>
+  export type RoleUpsertWithoutRolePermissionsInput = {
+    update: XOR<RoleUpdateWithoutRolePermissionsInput, RoleUncheckedUpdateWithoutRolePermissionsInput>
+    create: XOR<RoleCreateWithoutRolePermissionsInput, RoleUncheckedCreateWithoutRolePermissionsInput>
     where?: RoleWhereInput
   }
 
-  export type RoleUpdateToOneWithWhereWithoutPermissionsInput = {
+  export type RoleUpdateToOneWithWhereWithoutRolePermissionsInput = {
     where?: RoleWhereInput
-    data: XOR<RoleUpdateWithoutPermissionsInput, RoleUncheckedUpdateWithoutPermissionsInput>
+    data: XOR<RoleUpdateWithoutRolePermissionsInput, RoleUncheckedUpdateWithoutRolePermissionsInput>
   }
 
-  export type RoleUpdateWithoutPermissionsInput = {
+  export type RoleUpdateWithoutRolePermissionsInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
@@ -53989,13 +53850,13 @@ export namespace Prisma {
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deletedById?: NullableStringFieldUpdateOperationsInput | string | null
     users?: UserUpdateManyWithoutRoleNestedInput
-    workspace?: WorkspaceUpdateOneRequiredWithoutRolesNestedInput
+    workspace?: WorkspaceUpdateOneWithoutRolesNestedInput
     members?: WorkspaceMemberUpdateManyWithoutRoleNestedInput
   }
 
-  export type RoleUncheckedUpdateWithoutPermissionsInput = {
+  export type RoleUncheckedUpdateWithoutRolePermissionsInput = {
     id?: StringFieldUpdateOperationsInput | string
-    workspaceId?: StringFieldUpdateOperationsInput | string
+    workspaceId?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     isSystem?: BoolFieldUpdateOperationsInput | boolean
@@ -54154,7 +54015,7 @@ export namespace Prisma {
     deletedById?: string | null
     users?: UserCreateNestedManyWithoutRoleInput
     members?: WorkspaceMemberCreateNestedManyWithoutRoleInput
-    permissions?: RolePermissionCreateNestedManyWithoutRoleInput
+    rolePermissions?: RolePermissionCreateNestedManyWithoutRoleInput
   }
 
   export type RoleUncheckedCreateWithoutWorkspaceInput = {
@@ -54168,7 +54029,7 @@ export namespace Prisma {
     deletedById?: string | null
     users?: UserUncheckedCreateNestedManyWithoutRoleInput
     members?: WorkspaceMemberUncheckedCreateNestedManyWithoutRoleInput
-    permissions?: RolePermissionUncheckedCreateNestedManyWithoutRoleInput
+    rolePermissions?: RolePermissionUncheckedCreateNestedManyWithoutRoleInput
   }
 
   export type RoleCreateOrConnectWithoutWorkspaceInput = {
@@ -54275,8 +54136,8 @@ export namespace Prisma {
 
   export type AuditLogCreateWithoutWorkspaceInput = {
     id?: string
-    action: $Enums.AuditAction
-    resourceType: $Enums.ResourceType
+    action: string
+    resourceType: string
     resourceId?: string | null
     resourceName?: string | null
     success?: boolean
@@ -54292,8 +54153,8 @@ export namespace Prisma {
   export type AuditLogUncheckedCreateWithoutWorkspaceInput = {
     id?: string
     userId?: string | null
-    action: $Enums.AuditAction
-    resourceType: $Enums.ResourceType
+    action: string
+    resourceType: string
     resourceId?: string | null
     resourceName?: string | null
     success?: boolean
@@ -54503,7 +54364,7 @@ export namespace Prisma {
     OR?: RoleScalarWhereInput[]
     NOT?: RoleScalarWhereInput | RoleScalarWhereInput[]
     id?: StringFilter<"Role"> | string
-    workspaceId?: StringFilter<"Role"> | string
+    workspaceId?: StringNullableFilter<"Role"> | string | null
     name?: StringFilter<"Role"> | string
     description?: StringNullableFilter<"Role"> | string | null
     isSystem?: BoolFilter<"Role"> | boolean
@@ -54743,13 +54604,13 @@ export namespace Prisma {
     deletedAt?: Date | string | null
     deletedById?: string | null
     users?: UserCreateNestedManyWithoutRoleInput
-    workspace: WorkspaceCreateNestedOneWithoutRolesInput
-    permissions?: RolePermissionCreateNestedManyWithoutRoleInput
+    workspace?: WorkspaceCreateNestedOneWithoutRolesInput
+    rolePermissions?: RolePermissionCreateNestedManyWithoutRoleInput
   }
 
   export type RoleUncheckedCreateWithoutMembersInput = {
     id?: string
-    workspaceId: string
+    workspaceId?: string | null
     name: string
     description?: string | null
     isSystem?: boolean
@@ -54758,7 +54619,7 @@ export namespace Prisma {
     deletedAt?: Date | string | null
     deletedById?: string | null
     users?: UserUncheckedCreateNestedManyWithoutRoleInput
-    permissions?: RolePermissionUncheckedCreateNestedManyWithoutRoleInput
+    rolePermissions?: RolePermissionUncheckedCreateNestedManyWithoutRoleInput
   }
 
   export type RoleCreateOrConnectWithoutMembersInput = {
@@ -54929,13 +54790,13 @@ export namespace Prisma {
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deletedById?: NullableStringFieldUpdateOperationsInput | string | null
     users?: UserUpdateManyWithoutRoleNestedInput
-    workspace?: WorkspaceUpdateOneRequiredWithoutRolesNestedInput
-    permissions?: RolePermissionUpdateManyWithoutRoleNestedInput
+    workspace?: WorkspaceUpdateOneWithoutRolesNestedInput
+    rolePermissions?: RolePermissionUpdateManyWithoutRoleNestedInput
   }
 
   export type RoleUncheckedUpdateWithoutMembersInput = {
     id?: StringFieldUpdateOperationsInput | string
-    workspaceId?: StringFieldUpdateOperationsInput | string
+    workspaceId?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     isSystem?: BoolFieldUpdateOperationsInput | boolean
@@ -54944,7 +54805,7 @@ export namespace Prisma {
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deletedById?: NullableStringFieldUpdateOperationsInput | string | null
     users?: UserUncheckedUpdateManyWithoutRoleNestedInput
-    permissions?: RolePermissionUncheckedUpdateManyWithoutRoleNestedInput
+    rolePermissions?: RolePermissionUncheckedUpdateManyWithoutRoleNestedInput
   }
 
   export type WorkspaceCreateWithoutInvitationsInput = {
@@ -60307,8 +60168,8 @@ export namespace Prisma {
   export type AuditLogCreateManyUserInput = {
     id?: string
     workspaceId?: string | null
-    action: $Enums.AuditAction
-    resourceType: $Enums.ResourceType
+    action: string
+    resourceType: string
     resourceId?: string | null
     resourceName?: string | null
     success?: boolean
@@ -60657,8 +60518,8 @@ export namespace Prisma {
 
   export type AuditLogUpdateWithoutUserInput = {
     id?: StringFieldUpdateOperationsInput | string
-    action?: EnumAuditActionFieldUpdateOperationsInput | $Enums.AuditAction
-    resourceType?: EnumResourceTypeFieldUpdateOperationsInput | $Enums.ResourceType
+    action?: StringFieldUpdateOperationsInput | string
+    resourceType?: StringFieldUpdateOperationsInput | string
     resourceId?: NullableStringFieldUpdateOperationsInput | string | null
     resourceName?: NullableStringFieldUpdateOperationsInput | string | null
     success?: BoolFieldUpdateOperationsInput | boolean
@@ -60674,8 +60535,8 @@ export namespace Prisma {
   export type AuditLogUncheckedUpdateWithoutUserInput = {
     id?: StringFieldUpdateOperationsInput | string
     workspaceId?: NullableStringFieldUpdateOperationsInput | string | null
-    action?: EnumAuditActionFieldUpdateOperationsInput | $Enums.AuditAction
-    resourceType?: EnumResourceTypeFieldUpdateOperationsInput | $Enums.ResourceType
+    action?: StringFieldUpdateOperationsInput | string
+    resourceType?: StringFieldUpdateOperationsInput | string
     resourceId?: NullableStringFieldUpdateOperationsInput | string | null
     resourceName?: NullableStringFieldUpdateOperationsInput | string | null
     success?: BoolFieldUpdateOperationsInput | boolean
@@ -60690,8 +60551,8 @@ export namespace Prisma {
   export type AuditLogUncheckedUpdateManyWithoutUserInput = {
     id?: StringFieldUpdateOperationsInput | string
     workspaceId?: NullableStringFieldUpdateOperationsInput | string | null
-    action?: EnumAuditActionFieldUpdateOperationsInput | $Enums.AuditAction
-    resourceType?: EnumResourceTypeFieldUpdateOperationsInput | $Enums.ResourceType
+    action?: StringFieldUpdateOperationsInput | string
+    resourceType?: StringFieldUpdateOperationsInput | string
     resourceId?: NullableStringFieldUpdateOperationsInput | string | null
     resourceName?: NullableStringFieldUpdateOperationsInput | string | null
     success?: BoolFieldUpdateOperationsInput | boolean
@@ -61462,7 +61323,7 @@ export namespace Prisma {
 
   export type RolePermissionUpdateWithoutPermissionInput = {
     id?: StringFieldUpdateOperationsInput | string
-    role?: RoleUpdateOneRequiredWithoutPermissionsNestedInput
+    role?: RoleUpdateOneRequiredWithoutRolePermissionsNestedInput
   }
 
   export type RolePermissionUncheckedUpdateWithoutPermissionInput = {
@@ -61529,8 +61390,8 @@ export namespace Prisma {
   export type AuditLogCreateManyWorkspaceInput = {
     id?: string
     userId?: string | null
-    action: $Enums.AuditAction
-    resourceType: $Enums.ResourceType
+    action: string
+    resourceType: string
     resourceId?: string | null
     resourceName?: string | null
     success?: boolean
@@ -61592,7 +61453,7 @@ export namespace Prisma {
     deletedById?: NullableStringFieldUpdateOperationsInput | string | null
     users?: UserUpdateManyWithoutRoleNestedInput
     members?: WorkspaceMemberUpdateManyWithoutRoleNestedInput
-    permissions?: RolePermissionUpdateManyWithoutRoleNestedInput
+    rolePermissions?: RolePermissionUpdateManyWithoutRoleNestedInput
   }
 
   export type RoleUncheckedUpdateWithoutWorkspaceInput = {
@@ -61606,7 +61467,7 @@ export namespace Prisma {
     deletedById?: NullableStringFieldUpdateOperationsInput | string | null
     users?: UserUncheckedUpdateManyWithoutRoleNestedInput
     members?: WorkspaceMemberUncheckedUpdateManyWithoutRoleNestedInput
-    permissions?: RolePermissionUncheckedUpdateManyWithoutRoleNestedInput
+    rolePermissions?: RolePermissionUncheckedUpdateManyWithoutRoleNestedInput
   }
 
   export type RoleUncheckedUpdateManyWithoutWorkspaceInput = {
@@ -61727,8 +61588,8 @@ export namespace Prisma {
 
   export type AuditLogUpdateWithoutWorkspaceInput = {
     id?: StringFieldUpdateOperationsInput | string
-    action?: EnumAuditActionFieldUpdateOperationsInput | $Enums.AuditAction
-    resourceType?: EnumResourceTypeFieldUpdateOperationsInput | $Enums.ResourceType
+    action?: StringFieldUpdateOperationsInput | string
+    resourceType?: StringFieldUpdateOperationsInput | string
     resourceId?: NullableStringFieldUpdateOperationsInput | string | null
     resourceName?: NullableStringFieldUpdateOperationsInput | string | null
     success?: BoolFieldUpdateOperationsInput | boolean
@@ -61744,8 +61605,8 @@ export namespace Prisma {
   export type AuditLogUncheckedUpdateWithoutWorkspaceInput = {
     id?: StringFieldUpdateOperationsInput | string
     userId?: NullableStringFieldUpdateOperationsInput | string | null
-    action?: EnumAuditActionFieldUpdateOperationsInput | $Enums.AuditAction
-    resourceType?: EnumResourceTypeFieldUpdateOperationsInput | $Enums.ResourceType
+    action?: StringFieldUpdateOperationsInput | string
+    resourceType?: StringFieldUpdateOperationsInput | string
     resourceId?: NullableStringFieldUpdateOperationsInput | string | null
     resourceName?: NullableStringFieldUpdateOperationsInput | string | null
     success?: BoolFieldUpdateOperationsInput | boolean
@@ -61760,8 +61621,8 @@ export namespace Prisma {
   export type AuditLogUncheckedUpdateManyWithoutWorkspaceInput = {
     id?: StringFieldUpdateOperationsInput | string
     userId?: NullableStringFieldUpdateOperationsInput | string | null
-    action?: EnumAuditActionFieldUpdateOperationsInput | $Enums.AuditAction
-    resourceType?: EnumResourceTypeFieldUpdateOperationsInput | $Enums.ResourceType
+    action?: StringFieldUpdateOperationsInput | string
+    resourceType?: StringFieldUpdateOperationsInput | string
     resourceId?: NullableStringFieldUpdateOperationsInput | string | null
     resourceName?: NullableStringFieldUpdateOperationsInput | string | null
     success?: BoolFieldUpdateOperationsInput | boolean

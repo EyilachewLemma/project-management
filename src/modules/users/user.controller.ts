@@ -1,7 +1,6 @@
 import type { Request, Response } from "express";
 import { prisma } from "../../config/prisma";
 import { hashPassword } from "../../utils/bcrypt";
-import { getCurrentUser } from "../../utils/getCurrentUser";
 
 export const getAllUsers = async (req: Request,res: Response) => {
   const users = await prisma.user.findMany({
@@ -42,18 +41,15 @@ export const register = async (req: Request,res: Response) => {
   });
 
   return res.status(201).json({
-    message: "User created",
+    message: "User created successfully",
     user
   });
 };
 export const updateProfile = async ( req: Request, res: Response) => {
-  const { name, image } = req.body;
-   const currentUser = getCurrentUser(req);
+  const {id, name, image } = req.body;
 
   const user = await prisma.user.update({
-    where: {
-      id: currentUser.id
-    },
+    where: {id: id},
     data: {
       name,
       image

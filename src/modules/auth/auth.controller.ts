@@ -1,8 +1,4 @@
 import type { Request, Response } from "express";
-import { prisma } from "../../config/prisma";
-import { comparePassword, hashPassword } from "../../utils/bcrypt";
- import { jwtService } from "../../services/jwt.service";
- import crypto from "crypto";
 import {authService,} from "./auth.service";
 import { ApiError } from "../../utils/ApiError";
 import { authRepository } from "./auth.repository";
@@ -21,9 +17,9 @@ export class AuthController {
     });
   }
   async verifyEmail(req: Request,res: Response) {
-  await authService.verifyEmail(req.body);
-
-  return res.status(200).json({success: true,message:"Email verified successfully", });
+    const metadata: { ipAddress: string | null; userAgent: string | null } = {ipAddress:req.ip || null,userAgent:req.headers["user-agent"] as string || null,};
+     await authService.verifyEmail(req.body,metadata);
+     return res.status(200).json({success: true,message:"Email verified successfully", });
    }
   async login(req: Request,res: Response) {
     const metadata: { ipAddress?: string; userAgent?: string } = {};
@@ -38,7 +34,7 @@ export class AuthController {
     }
 
     const result = await authService.login(req.body, metadata);
-
+   
   res.cookie("refreshToken",result.refreshToken, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
@@ -50,6 +46,7 @@ export class AuthController {
   return res.json({
     success: true,
     accessToken: result.accessToken,
+    refreshToken: result.refreshToken,
     user: result.user,
   });
 }
@@ -74,8 +71,8 @@ res.cookie("refreshToken",result.refreshToken, {
 );
 return res.json({
   success: true,
-  accessToken:
-    result.accessToken,
+  message: "Token refreshed successfully",
+  data:result
 });
 }
 async logout(req: Request,res: Response) {
@@ -123,10 +120,7 @@ async logoutAllDevices(req: Request,res: Response) {
 }
 async forgotPassword(req: Request,res: Response) {
   const result = await authService.forgotPassword(req.body);
-  return res.json({
-    success: true,
-    data: result,
-  });
+  return res.json(result);
 }
 async resetPassword(req: Request,res: Response){
   await authService.resetPassword(req.body);

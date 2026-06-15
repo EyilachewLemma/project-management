@@ -30,15 +30,13 @@ verifyAccessToken(token: string): AccessTokenPayload {
   }
 
   decodeToken(token: string) {
-    return jwt.decode(token);
-  }
+          return jwt.decode(token);
+      }
   getAccessTokenExpirationDate():Date {
-  return new Date(Date.now() + 15 * 60 * 1000 );
-}
+          return new Date(Date.now() + 15 * 60 * 1000 );
+  }
   getRefreshTokenExpirationDate():Date {
-  return new Date(
-    Date.now() + 7 * 24 * 60 * 60 * 1000
-  );
+     return new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
 }
 
 }
