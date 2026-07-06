@@ -8,8 +8,8 @@ export const requirePermission = (...permissions: { id: string; name: string }[]
       throw new ApiError(401, "Unauthorized");
     }
 
-    const userPermissions = req.user.permissions?.map((permission) => permission.name) ?? [];
-    const hasPermission = permissions.some((permission) => userPermissions.includes(permission.name));
+    const userPermissions = req.user.permissions?.map((permission) => permission.id) ?? [];
+    const hasPermission = permissions.some((permission) => userPermissions.includes(permission.id));
 
     if (!hasPermission) {
         // Create audit log for permission denied

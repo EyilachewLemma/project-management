@@ -1,60 +1,44 @@
 import type { Request, Response } from "express";
-import { prisma } from "../../config/prisma";
-import { hashPassword } from "../../utils/bcrypt";
+import { userService } from "./user.service";
 
-export const getAllUsers = async (req: Request,res: Response) => {
-  const users = await prisma.user.findMany({
-    select: {
-      id: true,
-      email: true,
-      name: true,
-      image: true,
-      emailVerified: true,
-      emailVerifiedAt: true,
-      status: true,
-      createdAt: true,
-      updatedAt: true,
-      emailVerifications: true,
-    },
-  });
+ export class UserController {
+async getAllStaffs(req: Request,res: Response){
+const staffs = await userService.getAllStaffs()
 
-  return res.json(users);
+res.status(200).json({
+  status:true,
+  message:"Users Data retrived successfully",
+  data:staffs
+
+})
+ 
 };
-export const register = async (req: Request,res: Response) => {
-  const { name, email, password } = req.body;  
-  const existingUser = await prisma.user.findUnique({ where: { email }});
+async getAllClients(req: Request,res: Response){
+const users = await userService.getAllUsers();
+res.status(200).json({
+  status:true,
+  message:"Users Data retrived successfully",
+  data:users
 
-  if (existingUser) {
-    return res.status(409).json({
-      message: "Email already exists"
-    });
-  }
-
-  const hashedPassword = await hashPassword(password);
-
-  const user = await prisma.user.create({
-    data: {
-      name,
-      email,
-      password: hashedPassword
-    }
-  });
+})
+ 
+};
+async register(req: Request,res: Response){
+  const user = await userService.registerUser(req.body)
 
   return res.status(201).json({
+    status:true,
     message: "User created successfully",
-    user
+    data:user
   });
 };
-export const updateProfile = async ( req: Request, res: Response) => {
-  const {id, name, image } = req.body;
+async updateProfile( req: Request, res: Response){
+  const {id, name, userType } = req.body;
 
-  const user = await prisma.user.update({
-    where: {id: id},
-    data: {
-      name,
-      image
-    }
-  });
+  const user = await userService.updateUser(id,name,userType)
 
   return res.json(user);
 };
+}
+
+export const userController = new UserController()

@@ -1,4 +1,5 @@
 import { prisma } from "../../config/prisma";
+import { UserTypes } from "../../generated/prisma";
 
 export class AuthRepository {
   async findUserById(userId: string) {
@@ -17,19 +18,34 @@ export class AuthRepository {
             },
           },
         },
+        workspaces: {
+          include: {
+            workspace: true,
+            role: true,
+          },
+        },
+        emailVerifications: true,
       },
     });
   }
   async findUserByEmail(email: string) {
     return prisma.user.findUnique({
       where: { email },
-      include: { role: true, emailVerifications: true },
+      select:{
+        id:true,
+        name:true, 
+        email:true,
+        role: true, 
+        emailVerifications: true, 
+        password: true,
+        deletedAt:true,
+        emailVerified:true,
+        status:true,
+        failedLoginAttempts:true
+       }
     });
   }
 
-  async createUser(data: { name: string; email: string; password: string }) {
-    return prisma.user.create({ data });
-  }
 
   async createEmailVerification(data: {
     userId: string;
@@ -124,7 +140,10 @@ export class AuthRepository {
     });
   }
 
-  async refreshSessionToken(params: {oldRefreshTokenId: string;newRefreshTokenData: {tokenHash: string;userId: string;expiresAt: Date;}}) {
+  async refreshSessionToken(params: {
+    oldRefreshTokenId: string;
+    newRefreshTokenData: { tokenHash: string; userId: string; expiresAt: Date };
+  }) {
     return prisma.$transaction(async (tx) => {
       const newRefreshToken = await tx.refreshToken.create({
         data: params.newRefreshTokenData,

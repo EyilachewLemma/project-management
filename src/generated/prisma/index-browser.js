@@ -128,6 +128,7 @@ exports.Prisma.UserScalarFieldEnum = {
   image: 'image',
   emailVerified: 'emailVerified',
   emailVerifiedAt: 'emailVerifiedAt',
+  userType: 'userType',
   status: 'status',
   failedLoginAttempts: 'failedLoginAttempts',
   lockUntil: 'lockUntil',
@@ -284,7 +285,7 @@ exports.Prisma.ProjectScalarFieldEnum = {
   status: 'status',
   start_date: 'start_date',
   end_date: 'end_date',
-  team_lead: 'team_lead',
+  manager_id: 'manager_id',
   workspaceId: 'workspaceId',
   progress: 'progress',
   createdAt: 'createdAt',
@@ -490,6 +491,11 @@ exports.Prisma.JsonNullValueFilter = {
   JsonNull: Prisma.JsonNull,
   AnyNull: Prisma.AnyNull
 };
+exports.UserTypes = exports.$Enums.UserTypes = {
+  STAFF: 'STAFF',
+  CLIENT: 'CLIENT'
+};
+
 exports.AccountStatus = exports.$Enums.AccountStatus = {
   ACTIVE: 'ACTIVE',
   PENDING_VERIFICATION: 'PENDING_VERIFICATION',

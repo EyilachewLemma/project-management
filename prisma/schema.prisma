@@ -6,7 +6,10 @@ generator client {
 datasource db {
     provider  = "postgresql"
 }
-
+enum UserTypes {
+  STAFF
+  CLIENT
+}
 enum AccountStatus {
   ACTIVE
   PENDING_VERIFICATION
@@ -115,10 +118,11 @@ model User {
   id String @id @default(uuid())
   name String
   email String @unique
-  password String?
+  password String? 
   image String @default("")
   emailVerified Boolean @default(false)
   emailVerifiedAt DateTime?
+  userType UserTypes @default(CLIENT)
   status AccountStatus     @default(PENDING_VERIFICATION)
   failedLoginAttempts Int @default(0)
   lockUntil DateTime?
@@ -136,7 +140,7 @@ model User {
   oauthAccounts OAuthAccount[]
   auditLogs AuditLog[]
   workspaces WorkspaceMember[]
-  projects Project[]     @relation("ProjectOwner")
+  projects Project[]     @relation("ProjectManager")
   tasks Task[]     @relation("TaskAssignee")
   comments Comment[]
   commentReactions CommentReaction[]
@@ -443,11 +447,11 @@ model Project {
     id          String          @id @default(uuid())
     name        String
     description String?
-    priority    Priority        @default(MEDIUM)
+    priority    Priority        @default(LOW)
     status      ProjectStatus   @default(ACTIVE)
     start_date  DateTime?
     end_date    DateTime?
-    team_lead   String
+    manager_id   String
     workspaceId String
     progress    Int             @default(0)
     createdAt   DateTime        @default(now())
@@ -456,7 +460,7 @@ model Project {
     deletedById String?
     members     ProjectMember[]
 
-    owner     User      @relation("ProjectOwner", fields: [team_lead], references: [id], onDelete: Cascade)
+    project_manager     User      @relation("ProjectManager", fields: [manager_id], references: [id], onDelete: Cascade)
     workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
     tasks     Task[]
     attachments ProjectAttachment[]

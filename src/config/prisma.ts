@@ -1,14 +1,15 @@
 import "dotenv/config";
-import { PrismaClient } from "../generated/prisma";
+import { PrismaClient,Prisma } from "../generated/prisma";
 import { PrismaNeon } from "@prisma/adapter-neon";
 
 const adapter = new PrismaNeon({
   connectionString: process.env.DATABASE_URL!,
 });
 declare global {
-  var prisma: PrismaClient | undefined;
+  var prisma: PrismaClient<{ adapter: PrismaNeon; omit: { user: { password: true } } }> | undefined;
 }
-export const prisma = global.prisma || new PrismaClient({ adapter });
+const omitConfig = {user: {  password: true,  },} satisfies Prisma.GlobalOmitConfig;
+export const prisma: PrismaClient<{ adapter: PrismaNeon; omit: { user: { password: true } } }> = global.prisma || new PrismaClient({ adapter,omit:omitConfig });
 if (process.env.NODE_ENV !== "production") {
   global.prisma = prisma;
 }

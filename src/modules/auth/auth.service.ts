@@ -15,41 +15,13 @@ import { auditService } from "../audit/audit.service";
 import { AUDIT_ACTIONS, RESOURCE_TYPES } from "../audit/audit.constants";
 import { Prisma } from "../../generated/client";
 import { redisService } from "../../services/redis.service";
-import { success } from "zod";
 
 
 export class AuthService {
    private isLocked( user: any) {
        return (user.lockUntil && user.lockUntil > new Date() );
        }
-  async register(dto:RegisterDto) {
-   
-    const passwordHash = await passwordService.hash(dto.password);
-   try{
-    const user = await authRepository.createUser({name: dto.name,email: dto.email,password: passwordHash,   });
-
-    const verificationToken = tokenService.generateToken();
-
-    const tokenHash = tokenService.hashToken(verificationToken);
-
-    await authRepository.createEmailVerification({userId: user.id,tokenHash,expiresAt:addHours(new Date(),24)});
-
-    const verificationUrl = `${env.FRONTEND_URL}/verify-email?token=${verificationToken}`;
-
-    await emailService.sendEmail(user.email,"Verify Your Email",verifyEmailTemplate(user.name,verificationUrl));
-   
-    return {user,verificationToken };
-}
-   catch(error){
-    if (
-      error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002" ) {
-      throw new ApiError(409, "Email already exists");
-    }
-  throw new ApiError(500,"Error creating user");
- }
-
-
-  }
+ 
   async verifyEmail(dto: VerifyEmailDto,metadata: {ipAddress: string | null;userAgent: string | null; }) {
   const tokenHash = tokenService.hashToken(dto.token);
   const verification = await authRepository.findEmailVerificationByTokenHash(tokenHash);
@@ -246,7 +218,7 @@ try {
     refreshToken: newRefreshToken,
   };
 } catch (error) {
-  throw new ApiError(500, "Error refreshing token");
+  throw new ApiError(500, "Failed to refreshing token");
 }
 
 

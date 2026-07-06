@@ -168,7 +168,15 @@ export type WorkspaceAttachment = $Result.DefaultSelection<Prisma.$WorkspaceAtta
  * Enums
  */
 export namespace $Enums {
-  export const AccountStatus: {
+  export const UserTypes: {
+  STAFF: 'STAFF',
+  CLIENT: 'CLIENT'
+};
+
+export type UserTypes = (typeof UserTypes)[keyof typeof UserTypes]
+
+
+export const AccountStatus: {
   ACTIVE: 'ACTIVE',
   PENDING_VERIFICATION: 'PENDING_VERIFICATION',
   SUSPENDED: 'SUSPENDED',
@@ -318,6 +326,10 @@ export const StorageProvider: {
 export type StorageProvider = (typeof StorageProvider)[keyof typeof StorageProvider]
 
 }
+
+export type UserTypes = $Enums.UserTypes
+
+export const UserTypes: typeof $Enums.UserTypes
 
 export type AccountStatus = $Enums.AccountStatus
 
@@ -4404,6 +4416,7 @@ export namespace Prisma {
     image: string | null
     emailVerified: boolean | null
     emailVerifiedAt: Date | null
+    userType: $Enums.UserTypes | null
     status: $Enums.AccountStatus | null
     failedLoginAttempts: number | null
     lockUntil: Date | null
@@ -4423,6 +4436,7 @@ export namespace Prisma {
     image: string | null
     emailVerified: boolean | null
     emailVerifiedAt: Date | null
+    userType: $Enums.UserTypes | null
     status: $Enums.AccountStatus | null
     failedLoginAttempts: number | null
     lockUntil: Date | null
@@ -4442,6 +4456,7 @@ export namespace Prisma {
     image: number
     emailVerified: number
     emailVerifiedAt: number
+    userType: number
     status: number
     failedLoginAttempts: number
     lockUntil: number
@@ -4471,6 +4486,7 @@ export namespace Prisma {
     image?: true
     emailVerified?: true
     emailVerifiedAt?: true
+    userType?: true
     status?: true
     failedLoginAttempts?: true
     lockUntil?: true
@@ -4490,6 +4506,7 @@ export namespace Prisma {
     image?: true
     emailVerified?: true
     emailVerifiedAt?: true
+    userType?: true
     status?: true
     failedLoginAttempts?: true
     lockUntil?: true
@@ -4509,6 +4526,7 @@ export namespace Prisma {
     image?: true
     emailVerified?: true
     emailVerifiedAt?: true
+    userType?: true
     status?: true
     failedLoginAttempts?: true
     lockUntil?: true
@@ -4615,6 +4633,7 @@ export namespace Prisma {
     image: string
     emailVerified: boolean
     emailVerifiedAt: Date | null
+    userType: $Enums.UserTypes
     status: $Enums.AccountStatus
     failedLoginAttempts: number
     lockUntil: Date | null
@@ -4653,6 +4672,7 @@ export namespace Prisma {
     image?: boolean
     emailVerified?: boolean
     emailVerifiedAt?: boolean
+    userType?: boolean
     status?: boolean
     failedLoginAttempts?: boolean
     lockUntil?: boolean
@@ -4697,6 +4717,7 @@ export namespace Prisma {
     image?: boolean
     emailVerified?: boolean
     emailVerifiedAt?: boolean
+    userType?: boolean
     status?: boolean
     failedLoginAttempts?: boolean
     lockUntil?: boolean
@@ -4717,6 +4738,7 @@ export namespace Prisma {
     image?: boolean
     emailVerified?: boolean
     emailVerifiedAt?: boolean
+    userType?: boolean
     status?: boolean
     failedLoginAttempts?: boolean
     lockUntil?: boolean
@@ -4737,6 +4759,7 @@ export namespace Prisma {
     image?: boolean
     emailVerified?: boolean
     emailVerifiedAt?: boolean
+    userType?: boolean
     status?: boolean
     failedLoginAttempts?: boolean
     lockUntil?: boolean
@@ -4748,7 +4771,7 @@ export namespace Prisma {
     roleId?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "email" | "password" | "image" | "emailVerified" | "emailVerifiedAt" | "status" | "failedLoginAttempts" | "lockUntil" | "lastLoginAt" | "createdAt" | "updatedAt" | "deletedAt" | "deletedById" | "roleId", ExtArgs["result"]["user"]>
+  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "email" | "password" | "image" | "emailVerified" | "emailVerifiedAt" | "userType" | "status" | "failedLoginAttempts" | "lockUntil" | "lastLoginAt" | "createdAt" | "updatedAt" | "deletedAt" | "deletedById" | "roleId", ExtArgs["result"]["user"]>
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     role?: boolean | User$roleArgs<ExtArgs>
     sessions?: boolean | User$sessionsArgs<ExtArgs>
@@ -4819,6 +4842,7 @@ export namespace Prisma {
       image: string
       emailVerified: boolean
       emailVerifiedAt: Date | null
+      userType: $Enums.UserTypes
       status: $Enums.AccountStatus
       failedLoginAttempts: number
       lockUntil: Date | null
@@ -5282,6 +5306,7 @@ export namespace Prisma {
     readonly image: FieldRef<"User", 'String'>
     readonly emailVerified: FieldRef<"User", 'Boolean'>
     readonly emailVerifiedAt: FieldRef<"User", 'DateTime'>
+    readonly userType: FieldRef<"User", 'UserTypes'>
     readonly status: FieldRef<"User", 'AccountStatus'>
     readonly failedLoginAttempts: FieldRef<"User", 'Int'>
     readonly lockUntil: FieldRef<"User", 'DateTime'>
@@ -20047,7 +20072,7 @@ export namespace Prisma {
     status: $Enums.ProjectStatus | null
     start_date: Date | null
     end_date: Date | null
-    team_lead: string | null
+    manager_id: string | null
     workspaceId: string | null
     progress: number | null
     createdAt: Date | null
@@ -20064,7 +20089,7 @@ export namespace Prisma {
     status: $Enums.ProjectStatus | null
     start_date: Date | null
     end_date: Date | null
-    team_lead: string | null
+    manager_id: string | null
     workspaceId: string | null
     progress: number | null
     createdAt: Date | null
@@ -20081,7 +20106,7 @@ export namespace Prisma {
     status: number
     start_date: number
     end_date: number
-    team_lead: number
+    manager_id: number
     workspaceId: number
     progress: number
     createdAt: number
@@ -20108,7 +20133,7 @@ export namespace Prisma {
     status?: true
     start_date?: true
     end_date?: true
-    team_lead?: true
+    manager_id?: true
     workspaceId?: true
     progress?: true
     createdAt?: true
@@ -20125,7 +20150,7 @@ export namespace Prisma {
     status?: true
     start_date?: true
     end_date?: true
-    team_lead?: true
+    manager_id?: true
     workspaceId?: true
     progress?: true
     createdAt?: true
@@ -20142,7 +20167,7 @@ export namespace Prisma {
     status?: true
     start_date?: true
     end_date?: true
-    team_lead?: true
+    manager_id?: true
     workspaceId?: true
     progress?: true
     createdAt?: true
@@ -20246,7 +20271,7 @@ export namespace Prisma {
     status: $Enums.ProjectStatus
     start_date: Date | null
     end_date: Date | null
-    team_lead: string
+    manager_id: string
     workspaceId: string
     progress: number
     createdAt: Date
@@ -20282,7 +20307,7 @@ export namespace Prisma {
     status?: boolean
     start_date?: boolean
     end_date?: boolean
-    team_lead?: boolean
+    manager_id?: boolean
     workspaceId?: boolean
     progress?: boolean
     createdAt?: boolean
@@ -20290,7 +20315,7 @@ export namespace Prisma {
     deletedAt?: boolean
     deletedById?: boolean
     members?: boolean | Project$membersArgs<ExtArgs>
-    owner?: boolean | UserDefaultArgs<ExtArgs>
+    project_manager?: boolean | UserDefaultArgs<ExtArgs>
     workspace?: boolean | WorkspaceDefaultArgs<ExtArgs>
     tasks?: boolean | Project$tasksArgs<ExtArgs>
     attachments?: boolean | Project$attachmentsArgs<ExtArgs>
@@ -20305,14 +20330,14 @@ export namespace Prisma {
     status?: boolean
     start_date?: boolean
     end_date?: boolean
-    team_lead?: boolean
+    manager_id?: boolean
     workspaceId?: boolean
     progress?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     deletedAt?: boolean
     deletedById?: boolean
-    owner?: boolean | UserDefaultArgs<ExtArgs>
+    project_manager?: boolean | UserDefaultArgs<ExtArgs>
     workspace?: boolean | WorkspaceDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["project"]>
 
@@ -20324,14 +20349,14 @@ export namespace Prisma {
     status?: boolean
     start_date?: boolean
     end_date?: boolean
-    team_lead?: boolean
+    manager_id?: boolean
     workspaceId?: boolean
     progress?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     deletedAt?: boolean
     deletedById?: boolean
-    owner?: boolean | UserDefaultArgs<ExtArgs>
+    project_manager?: boolean | UserDefaultArgs<ExtArgs>
     workspace?: boolean | WorkspaceDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["project"]>
 
@@ -20343,7 +20368,7 @@ export namespace Prisma {
     status?: boolean
     start_date?: boolean
     end_date?: boolean
-    team_lead?: boolean
+    manager_id?: boolean
     workspaceId?: boolean
     progress?: boolean
     createdAt?: boolean
@@ -20352,21 +20377,21 @@ export namespace Prisma {
     deletedById?: boolean
   }
 
-  export type ProjectOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "description" | "priority" | "status" | "start_date" | "end_date" | "team_lead" | "workspaceId" | "progress" | "createdAt" | "updatedAt" | "deletedAt" | "deletedById", ExtArgs["result"]["project"]>
+  export type ProjectOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "description" | "priority" | "status" | "start_date" | "end_date" | "manager_id" | "workspaceId" | "progress" | "createdAt" | "updatedAt" | "deletedAt" | "deletedById", ExtArgs["result"]["project"]>
   export type ProjectInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     members?: boolean | Project$membersArgs<ExtArgs>
-    owner?: boolean | UserDefaultArgs<ExtArgs>
+    project_manager?: boolean | UserDefaultArgs<ExtArgs>
     workspace?: boolean | WorkspaceDefaultArgs<ExtArgs>
     tasks?: boolean | Project$tasksArgs<ExtArgs>
     attachments?: boolean | Project$attachmentsArgs<ExtArgs>
     _count?: boolean | ProjectCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ProjectIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    owner?: boolean | UserDefaultArgs<ExtArgs>
+    project_manager?: boolean | UserDefaultArgs<ExtArgs>
     workspace?: boolean | WorkspaceDefaultArgs<ExtArgs>
   }
   export type ProjectIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    owner?: boolean | UserDefaultArgs<ExtArgs>
+    project_manager?: boolean | UserDefaultArgs<ExtArgs>
     workspace?: boolean | WorkspaceDefaultArgs<ExtArgs>
   }
 
@@ -20374,7 +20399,7 @@ export namespace Prisma {
     name: "Project"
     objects: {
       members: Prisma.$ProjectMemberPayload<ExtArgs>[]
-      owner: Prisma.$UserPayload<ExtArgs>
+      project_manager: Prisma.$UserPayload<ExtArgs>
       workspace: Prisma.$WorkspacePayload<ExtArgs>
       tasks: Prisma.$TaskPayload<ExtArgs>[]
       attachments: Prisma.$ProjectAttachmentPayload<ExtArgs>[]
@@ -20387,7 +20412,7 @@ export namespace Prisma {
       status: $Enums.ProjectStatus
       start_date: Date | null
       end_date: Date | null
-      team_lead: string
+      manager_id: string
       workspaceId: string
       progress: number
       createdAt: Date
@@ -20789,7 +20814,7 @@ export namespace Prisma {
   export interface Prisma__ProjectClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     members<T extends Project$membersArgs<ExtArgs> = {}>(args?: Subset<T, Project$membersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProjectMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    owner<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    project_manager<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     workspace<T extends WorkspaceDefaultArgs<ExtArgs> = {}>(args?: Subset<T, WorkspaceDefaultArgs<ExtArgs>>): Prisma__WorkspaceClient<$Result.GetResult<Prisma.$WorkspacePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     tasks<T extends Project$tasksArgs<ExtArgs> = {}>(args?: Subset<T, Project$tasksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     attachments<T extends Project$attachmentsArgs<ExtArgs> = {}>(args?: Subset<T, Project$attachmentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProjectAttachmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -20829,7 +20854,7 @@ export namespace Prisma {
     readonly status: FieldRef<"Project", 'ProjectStatus'>
     readonly start_date: FieldRef<"Project", 'DateTime'>
     readonly end_date: FieldRef<"Project", 'DateTime'>
-    readonly team_lead: FieldRef<"Project", 'String'>
+    readonly manager_id: FieldRef<"Project", 'String'>
     readonly workspaceId: FieldRef<"Project", 'String'>
     readonly progress: FieldRef<"Project", 'Int'>
     readonly createdAt: FieldRef<"Project", 'DateTime'>
@@ -39450,6 +39475,7 @@ export namespace Prisma {
     image: 'image',
     emailVerified: 'emailVerified',
     emailVerifiedAt: 'emailVerifiedAt',
+    userType: 'userType',
     status: 'status',
     failedLoginAttempts: 'failedLoginAttempts',
     lockUntil: 'lockUntil',
@@ -39645,7 +39671,7 @@ export namespace Prisma {
     status: 'status',
     start_date: 'start_date',
     end_date: 'end_date',
-    team_lead: 'team_lead',
+    manager_id: 'manager_id',
     workspaceId: 'workspaceId',
     progress: 'progress',
     createdAt: 'createdAt',
@@ -39962,6 +39988,20 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'UserTypes'
+   */
+  export type EnumUserTypesFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'UserTypes'>
+    
+
+
+  /**
+   * Reference to a field of type 'UserTypes[]'
+   */
+  export type ListEnumUserTypesFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'UserTypes[]'>
+    
+
+
+  /**
    * Reference to a field of type 'AccountStatus'
    */
   export type EnumAccountStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AccountStatus'>
@@ -40227,6 +40267,7 @@ export namespace Prisma {
     image?: StringFilter<"User"> | string
     emailVerified?: BoolFilter<"User"> | boolean
     emailVerifiedAt?: DateTimeNullableFilter<"User"> | Date | string | null
+    userType?: EnumUserTypesFilter<"User"> | $Enums.UserTypes
     status?: EnumAccountStatusFilter<"User"> | $Enums.AccountStatus
     failedLoginAttempts?: IntFilter<"User"> | number
     lockUntil?: DateTimeNullableFilter<"User"> | Date | string | null
@@ -40270,6 +40311,7 @@ export namespace Prisma {
     image?: SortOrder
     emailVerified?: SortOrder
     emailVerifiedAt?: SortOrderInput | SortOrder
+    userType?: SortOrder
     status?: SortOrder
     failedLoginAttempts?: SortOrder
     lockUntil?: SortOrderInput | SortOrder
@@ -40316,6 +40358,7 @@ export namespace Prisma {
     image?: StringFilter<"User"> | string
     emailVerified?: BoolFilter<"User"> | boolean
     emailVerifiedAt?: DateTimeNullableFilter<"User"> | Date | string | null
+    userType?: EnumUserTypesFilter<"User"> | $Enums.UserTypes
     status?: EnumAccountStatusFilter<"User"> | $Enums.AccountStatus
     failedLoginAttempts?: IntFilter<"User"> | number
     lockUntil?: DateTimeNullableFilter<"User"> | Date | string | null
@@ -40359,6 +40402,7 @@ export namespace Prisma {
     image?: SortOrder
     emailVerified?: SortOrder
     emailVerifiedAt?: SortOrderInput | SortOrder
+    userType?: SortOrder
     status?: SortOrder
     failedLoginAttempts?: SortOrder
     lockUntil?: SortOrderInput | SortOrder
@@ -40386,6 +40430,7 @@ export namespace Prisma {
     image?: StringWithAggregatesFilter<"User"> | string
     emailVerified?: BoolWithAggregatesFilter<"User"> | boolean
     emailVerifiedAt?: DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
+    userType?: EnumUserTypesWithAggregatesFilter<"User"> | $Enums.UserTypes
     status?: EnumAccountStatusWithAggregatesFilter<"User"> | $Enums.AccountStatus
     failedLoginAttempts?: IntWithAggregatesFilter<"User"> | number
     lockUntil?: DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
@@ -41331,7 +41376,7 @@ export namespace Prisma {
     status?: EnumProjectStatusFilter<"Project"> | $Enums.ProjectStatus
     start_date?: DateTimeNullableFilter<"Project"> | Date | string | null
     end_date?: DateTimeNullableFilter<"Project"> | Date | string | null
-    team_lead?: StringFilter<"Project"> | string
+    manager_id?: StringFilter<"Project"> | string
     workspaceId?: StringFilter<"Project"> | string
     progress?: IntFilter<"Project"> | number
     createdAt?: DateTimeFilter<"Project"> | Date | string
@@ -41339,7 +41384,7 @@ export namespace Prisma {
     deletedAt?: DateTimeNullableFilter<"Project"> | Date | string | null
     deletedById?: StringNullableFilter<"Project"> | string | null
     members?: ProjectMemberListRelationFilter
-    owner?: XOR<UserScalarRelationFilter, UserWhereInput>
+    project_manager?: XOR<UserScalarRelationFilter, UserWhereInput>
     workspace?: XOR<WorkspaceScalarRelationFilter, WorkspaceWhereInput>
     tasks?: TaskListRelationFilter
     attachments?: ProjectAttachmentListRelationFilter
@@ -41353,7 +41398,7 @@ export namespace Prisma {
     status?: SortOrder
     start_date?: SortOrderInput | SortOrder
     end_date?: SortOrderInput | SortOrder
-    team_lead?: SortOrder
+    manager_id?: SortOrder
     workspaceId?: SortOrder
     progress?: SortOrder
     createdAt?: SortOrder
@@ -41361,7 +41406,7 @@ export namespace Prisma {
     deletedAt?: SortOrderInput | SortOrder
     deletedById?: SortOrderInput | SortOrder
     members?: ProjectMemberOrderByRelationAggregateInput
-    owner?: UserOrderByWithRelationInput
+    project_manager?: UserOrderByWithRelationInput
     workspace?: WorkspaceOrderByWithRelationInput
     tasks?: TaskOrderByRelationAggregateInput
     attachments?: ProjectAttachmentOrderByRelationAggregateInput
@@ -41378,7 +41423,7 @@ export namespace Prisma {
     status?: EnumProjectStatusFilter<"Project"> | $Enums.ProjectStatus
     start_date?: DateTimeNullableFilter<"Project"> | Date | string | null
     end_date?: DateTimeNullableFilter<"Project"> | Date | string | null
-    team_lead?: StringFilter<"Project"> | string
+    manager_id?: StringFilter<"Project"> | string
     workspaceId?: StringFilter<"Project"> | string
     progress?: IntFilter<"Project"> | number
     createdAt?: DateTimeFilter<"Project"> | Date | string
@@ -41386,7 +41431,7 @@ export namespace Prisma {
     deletedAt?: DateTimeNullableFilter<"Project"> | Date | string | null
     deletedById?: StringNullableFilter<"Project"> | string | null
     members?: ProjectMemberListRelationFilter
-    owner?: XOR<UserScalarRelationFilter, UserWhereInput>
+    project_manager?: XOR<UserScalarRelationFilter, UserWhereInput>
     workspace?: XOR<WorkspaceScalarRelationFilter, WorkspaceWhereInput>
     tasks?: TaskListRelationFilter
     attachments?: ProjectAttachmentListRelationFilter
@@ -41400,7 +41445,7 @@ export namespace Prisma {
     status?: SortOrder
     start_date?: SortOrderInput | SortOrder
     end_date?: SortOrderInput | SortOrder
-    team_lead?: SortOrder
+    manager_id?: SortOrder
     workspaceId?: SortOrder
     progress?: SortOrder
     createdAt?: SortOrder
@@ -41425,7 +41470,7 @@ export namespace Prisma {
     status?: EnumProjectStatusWithAggregatesFilter<"Project"> | $Enums.ProjectStatus
     start_date?: DateTimeNullableWithAggregatesFilter<"Project"> | Date | string | null
     end_date?: DateTimeNullableWithAggregatesFilter<"Project"> | Date | string | null
-    team_lead?: StringWithAggregatesFilter<"Project"> | string
+    manager_id?: StringWithAggregatesFilter<"Project"> | string
     workspaceId?: StringWithAggregatesFilter<"Project"> | string
     progress?: IntWithAggregatesFilter<"Project"> | number
     createdAt?: DateTimeWithAggregatesFilter<"Project"> | Date | string
@@ -42614,6 +42659,7 @@ export namespace Prisma {
     image?: string
     emailVerified?: boolean
     emailVerifiedAt?: Date | string | null
+    userType?: $Enums.UserTypes
     status?: $Enums.AccountStatus
     failedLoginAttempts?: number
     lockUntil?: Date | string | null
@@ -42630,7 +42676,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountCreateNestedManyWithoutUserInput
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     workspaces?: WorkspaceMemberCreateNestedManyWithoutUserInput
-    projects?: ProjectCreateNestedManyWithoutOwnerInput
+    projects?: ProjectCreateNestedManyWithoutProject_managerInput
     tasks?: TaskCreateNestedManyWithoutAssigneeInput
     comments?: CommentCreateNestedManyWithoutAuthorInput
     commentReactions?: CommentReactionCreateNestedManyWithoutUserInput
@@ -42656,6 +42702,7 @@ export namespace Prisma {
     image?: string
     emailVerified?: boolean
     emailVerifiedAt?: Date | string | null
+    userType?: $Enums.UserTypes
     status?: $Enums.AccountStatus
     failedLoginAttempts?: number
     lockUntil?: Date | string | null
@@ -42672,7 +42719,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     workspaces?: WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
-    projects?: ProjectUncheckedCreateNestedManyWithoutOwnerInput
+    projects?: ProjectUncheckedCreateNestedManyWithoutProject_managerInput
     tasks?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
     comments?: CommentUncheckedCreateNestedManyWithoutAuthorInput
     commentReactions?: CommentReactionUncheckedCreateNestedManyWithoutUserInput
@@ -42698,6 +42745,7 @@ export namespace Prisma {
     image?: StringFieldUpdateOperationsInput | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    userType?: EnumUserTypesFieldUpdateOperationsInput | $Enums.UserTypes
     status?: EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
     failedLoginAttempts?: IntFieldUpdateOperationsInput | number
     lockUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -42714,7 +42762,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountUpdateManyWithoutUserNestedInput
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     workspaces?: WorkspaceMemberUpdateManyWithoutUserNestedInput
-    projects?: ProjectUpdateManyWithoutOwnerNestedInput
+    projects?: ProjectUpdateManyWithoutProject_managerNestedInput
     tasks?: TaskUpdateManyWithoutAssigneeNestedInput
     comments?: CommentUpdateManyWithoutAuthorNestedInput
     commentReactions?: CommentReactionUpdateManyWithoutUserNestedInput
@@ -42740,6 +42788,7 @@ export namespace Prisma {
     image?: StringFieldUpdateOperationsInput | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    userType?: EnumUserTypesFieldUpdateOperationsInput | $Enums.UserTypes
     status?: EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
     failedLoginAttempts?: IntFieldUpdateOperationsInput | number
     lockUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -42756,7 +42805,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     workspaces?: WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
-    projects?: ProjectUncheckedUpdateManyWithoutOwnerNestedInput
+    projects?: ProjectUncheckedUpdateManyWithoutProject_managerNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
     comments?: CommentUncheckedUpdateManyWithoutAuthorNestedInput
     commentReactions?: CommentReactionUncheckedUpdateManyWithoutUserNestedInput
@@ -42782,6 +42831,7 @@ export namespace Prisma {
     image?: string
     emailVerified?: boolean
     emailVerifiedAt?: Date | string | null
+    userType?: $Enums.UserTypes
     status?: $Enums.AccountStatus
     failedLoginAttempts?: number
     lockUntil?: Date | string | null
@@ -42801,6 +42851,7 @@ export namespace Prisma {
     image?: StringFieldUpdateOperationsInput | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    userType?: EnumUserTypesFieldUpdateOperationsInput | $Enums.UserTypes
     status?: EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
     failedLoginAttempts?: IntFieldUpdateOperationsInput | number
     lockUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -42819,6 +42870,7 @@ export namespace Prisma {
     image?: StringFieldUpdateOperationsInput | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    userType?: EnumUserTypesFieldUpdateOperationsInput | $Enums.UserTypes
     status?: EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
     failedLoginAttempts?: IntFieldUpdateOperationsInput | number
     lockUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -43833,7 +43885,7 @@ export namespace Prisma {
     deletedAt?: Date | string | null
     deletedById?: string | null
     members?: ProjectMemberCreateNestedManyWithoutProjectInput
-    owner: UserCreateNestedOneWithoutProjectsInput
+    project_manager: UserCreateNestedOneWithoutProjectsInput
     workspace: WorkspaceCreateNestedOneWithoutProjectsInput
     tasks?: TaskCreateNestedManyWithoutProjectInput
     attachments?: ProjectAttachmentCreateNestedManyWithoutProjectInput
@@ -43847,7 +43899,7 @@ export namespace Prisma {
     status?: $Enums.ProjectStatus
     start_date?: Date | string | null
     end_date?: Date | string | null
-    team_lead: string
+    manager_id: string
     workspaceId: string
     progress?: number
     createdAt?: Date | string
@@ -43873,7 +43925,7 @@ export namespace Prisma {
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deletedById?: NullableStringFieldUpdateOperationsInput | string | null
     members?: ProjectMemberUpdateManyWithoutProjectNestedInput
-    owner?: UserUpdateOneRequiredWithoutProjectsNestedInput
+    project_manager?: UserUpdateOneRequiredWithoutProjectsNestedInput
     workspace?: WorkspaceUpdateOneRequiredWithoutProjectsNestedInput
     tasks?: TaskUpdateManyWithoutProjectNestedInput
     attachments?: ProjectAttachmentUpdateManyWithoutProjectNestedInput
@@ -43887,7 +43939,7 @@ export namespace Prisma {
     status?: EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
     start_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     end_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    team_lead?: StringFieldUpdateOperationsInput | string
+    manager_id?: StringFieldUpdateOperationsInput | string
     workspaceId?: StringFieldUpdateOperationsInput | string
     progress?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -43907,7 +43959,7 @@ export namespace Prisma {
     status?: $Enums.ProjectStatus
     start_date?: Date | string | null
     end_date?: Date | string | null
-    team_lead: string
+    manager_id: string
     workspaceId: string
     progress?: number
     createdAt?: Date | string
@@ -43939,7 +43991,7 @@ export namespace Prisma {
     status?: EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
     start_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     end_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    team_lead?: StringFieldUpdateOperationsInput | string
+    manager_id?: StringFieldUpdateOperationsInput | string
     workspaceId?: StringFieldUpdateOperationsInput | string
     progress?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -45192,6 +45244,13 @@ export namespace Prisma {
     not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
   }
 
+  export type EnumUserTypesFilter<$PrismaModel = never> = {
+    equals?: $Enums.UserTypes | EnumUserTypesFieldRefInput<$PrismaModel>
+    in?: $Enums.UserTypes[] | ListEnumUserTypesFieldRefInput<$PrismaModel>
+    notIn?: $Enums.UserTypes[] | ListEnumUserTypesFieldRefInput<$PrismaModel>
+    not?: NestedEnumUserTypesFilter<$PrismaModel> | $Enums.UserTypes
+  }
+
   export type EnumAccountStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.AccountStatus | EnumAccountStatusFieldRefInput<$PrismaModel>
     in?: $Enums.AccountStatus[] | ListEnumAccountStatusFieldRefInput<$PrismaModel>
@@ -45444,6 +45503,7 @@ export namespace Prisma {
     image?: SortOrder
     emailVerified?: SortOrder
     emailVerifiedAt?: SortOrder
+    userType?: SortOrder
     status?: SortOrder
     failedLoginAttempts?: SortOrder
     lockUntil?: SortOrder
@@ -45467,6 +45527,7 @@ export namespace Prisma {
     image?: SortOrder
     emailVerified?: SortOrder
     emailVerifiedAt?: SortOrder
+    userType?: SortOrder
     status?: SortOrder
     failedLoginAttempts?: SortOrder
     lockUntil?: SortOrder
@@ -45486,6 +45547,7 @@ export namespace Prisma {
     image?: SortOrder
     emailVerified?: SortOrder
     emailVerifiedAt?: SortOrder
+    userType?: SortOrder
     status?: SortOrder
     failedLoginAttempts?: SortOrder
     lockUntil?: SortOrder
@@ -45557,6 +45619,16 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedDateTimeNullableFilter<$PrismaModel>
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  }
+
+  export type EnumUserTypesWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.UserTypes | EnumUserTypesFieldRefInput<$PrismaModel>
+    in?: $Enums.UserTypes[] | ListEnumUserTypesFieldRefInput<$PrismaModel>
+    notIn?: $Enums.UserTypes[] | ListEnumUserTypesFieldRefInput<$PrismaModel>
+    not?: NestedEnumUserTypesWithAggregatesFilter<$PrismaModel> | $Enums.UserTypes
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumUserTypesFilter<$PrismaModel>
+    _max?: NestedEnumUserTypesFilter<$PrismaModel>
   }
 
   export type EnumAccountStatusWithAggregatesFilter<$PrismaModel = never> = {
@@ -46283,7 +46355,7 @@ export namespace Prisma {
     status?: SortOrder
     start_date?: SortOrder
     end_date?: SortOrder
-    team_lead?: SortOrder
+    manager_id?: SortOrder
     workspaceId?: SortOrder
     progress?: SortOrder
     createdAt?: SortOrder
@@ -46304,7 +46376,7 @@ export namespace Prisma {
     status?: SortOrder
     start_date?: SortOrder
     end_date?: SortOrder
-    team_lead?: SortOrder
+    manager_id?: SortOrder
     workspaceId?: SortOrder
     progress?: SortOrder
     createdAt?: SortOrder
@@ -46321,7 +46393,7 @@ export namespace Prisma {
     status?: SortOrder
     start_date?: SortOrder
     end_date?: SortOrder
-    team_lead?: SortOrder
+    manager_id?: SortOrder
     workspaceId?: SortOrder
     progress?: SortOrder
     createdAt?: SortOrder
@@ -47193,10 +47265,10 @@ export namespace Prisma {
     connect?: WorkspaceMemberWhereUniqueInput | WorkspaceMemberWhereUniqueInput[]
   }
 
-  export type ProjectCreateNestedManyWithoutOwnerInput = {
-    create?: XOR<ProjectCreateWithoutOwnerInput, ProjectUncheckedCreateWithoutOwnerInput> | ProjectCreateWithoutOwnerInput[] | ProjectUncheckedCreateWithoutOwnerInput[]
-    connectOrCreate?: ProjectCreateOrConnectWithoutOwnerInput | ProjectCreateOrConnectWithoutOwnerInput[]
-    createMany?: ProjectCreateManyOwnerInputEnvelope
+  export type ProjectCreateNestedManyWithoutProject_managerInput = {
+    create?: XOR<ProjectCreateWithoutProject_managerInput, ProjectUncheckedCreateWithoutProject_managerInput> | ProjectCreateWithoutProject_managerInput[] | ProjectUncheckedCreateWithoutProject_managerInput[]
+    connectOrCreate?: ProjectCreateOrConnectWithoutProject_managerInput | ProjectCreateOrConnectWithoutProject_managerInput[]
+    createMany?: ProjectCreateManyProject_managerInputEnvelope
     connect?: ProjectWhereUniqueInput | ProjectWhereUniqueInput[]
   }
 
@@ -47353,10 +47425,10 @@ export namespace Prisma {
     connect?: WorkspaceMemberWhereUniqueInput | WorkspaceMemberWhereUniqueInput[]
   }
 
-  export type ProjectUncheckedCreateNestedManyWithoutOwnerInput = {
-    create?: XOR<ProjectCreateWithoutOwnerInput, ProjectUncheckedCreateWithoutOwnerInput> | ProjectCreateWithoutOwnerInput[] | ProjectUncheckedCreateWithoutOwnerInput[]
-    connectOrCreate?: ProjectCreateOrConnectWithoutOwnerInput | ProjectCreateOrConnectWithoutOwnerInput[]
-    createMany?: ProjectCreateManyOwnerInputEnvelope
+  export type ProjectUncheckedCreateNestedManyWithoutProject_managerInput = {
+    create?: XOR<ProjectCreateWithoutProject_managerInput, ProjectUncheckedCreateWithoutProject_managerInput> | ProjectCreateWithoutProject_managerInput[] | ProjectUncheckedCreateWithoutProject_managerInput[]
+    connectOrCreate?: ProjectCreateOrConnectWithoutProject_managerInput | ProjectCreateOrConnectWithoutProject_managerInput[]
+    createMany?: ProjectCreateManyProject_managerInputEnvelope
     connect?: ProjectWhereUniqueInput | ProjectWhereUniqueInput[]
   }
 
@@ -47478,6 +47550,10 @@ export namespace Prisma {
 
   export type NullableDateTimeFieldUpdateOperationsInput = {
     set?: Date | string | null
+  }
+
+  export type EnumUserTypesFieldUpdateOperationsInput = {
+    set?: $Enums.UserTypes
   }
 
   export type EnumAccountStatusFieldUpdateOperationsInput = {
@@ -47604,17 +47680,17 @@ export namespace Prisma {
     deleteMany?: WorkspaceMemberScalarWhereInput | WorkspaceMemberScalarWhereInput[]
   }
 
-  export type ProjectUpdateManyWithoutOwnerNestedInput = {
-    create?: XOR<ProjectCreateWithoutOwnerInput, ProjectUncheckedCreateWithoutOwnerInput> | ProjectCreateWithoutOwnerInput[] | ProjectUncheckedCreateWithoutOwnerInput[]
-    connectOrCreate?: ProjectCreateOrConnectWithoutOwnerInput | ProjectCreateOrConnectWithoutOwnerInput[]
-    upsert?: ProjectUpsertWithWhereUniqueWithoutOwnerInput | ProjectUpsertWithWhereUniqueWithoutOwnerInput[]
-    createMany?: ProjectCreateManyOwnerInputEnvelope
+  export type ProjectUpdateManyWithoutProject_managerNestedInput = {
+    create?: XOR<ProjectCreateWithoutProject_managerInput, ProjectUncheckedCreateWithoutProject_managerInput> | ProjectCreateWithoutProject_managerInput[] | ProjectUncheckedCreateWithoutProject_managerInput[]
+    connectOrCreate?: ProjectCreateOrConnectWithoutProject_managerInput | ProjectCreateOrConnectWithoutProject_managerInput[]
+    upsert?: ProjectUpsertWithWhereUniqueWithoutProject_managerInput | ProjectUpsertWithWhereUniqueWithoutProject_managerInput[]
+    createMany?: ProjectCreateManyProject_managerInputEnvelope
     set?: ProjectWhereUniqueInput | ProjectWhereUniqueInput[]
     disconnect?: ProjectWhereUniqueInput | ProjectWhereUniqueInput[]
     delete?: ProjectWhereUniqueInput | ProjectWhereUniqueInput[]
     connect?: ProjectWhereUniqueInput | ProjectWhereUniqueInput[]
-    update?: ProjectUpdateWithWhereUniqueWithoutOwnerInput | ProjectUpdateWithWhereUniqueWithoutOwnerInput[]
-    updateMany?: ProjectUpdateManyWithWhereWithoutOwnerInput | ProjectUpdateManyWithWhereWithoutOwnerInput[]
+    update?: ProjectUpdateWithWhereUniqueWithoutProject_managerInput | ProjectUpdateWithWhereUniqueWithoutProject_managerInput[]
+    updateMany?: ProjectUpdateManyWithWhereWithoutProject_managerInput | ProjectUpdateManyWithWhereWithoutProject_managerInput[]
     deleteMany?: ProjectScalarWhereInput | ProjectScalarWhereInput[]
   }
 
@@ -47922,17 +47998,17 @@ export namespace Prisma {
     deleteMany?: WorkspaceMemberScalarWhereInput | WorkspaceMemberScalarWhereInput[]
   }
 
-  export type ProjectUncheckedUpdateManyWithoutOwnerNestedInput = {
-    create?: XOR<ProjectCreateWithoutOwnerInput, ProjectUncheckedCreateWithoutOwnerInput> | ProjectCreateWithoutOwnerInput[] | ProjectUncheckedCreateWithoutOwnerInput[]
-    connectOrCreate?: ProjectCreateOrConnectWithoutOwnerInput | ProjectCreateOrConnectWithoutOwnerInput[]
-    upsert?: ProjectUpsertWithWhereUniqueWithoutOwnerInput | ProjectUpsertWithWhereUniqueWithoutOwnerInput[]
-    createMany?: ProjectCreateManyOwnerInputEnvelope
+  export type ProjectUncheckedUpdateManyWithoutProject_managerNestedInput = {
+    create?: XOR<ProjectCreateWithoutProject_managerInput, ProjectUncheckedCreateWithoutProject_managerInput> | ProjectCreateWithoutProject_managerInput[] | ProjectUncheckedCreateWithoutProject_managerInput[]
+    connectOrCreate?: ProjectCreateOrConnectWithoutProject_managerInput | ProjectCreateOrConnectWithoutProject_managerInput[]
+    upsert?: ProjectUpsertWithWhereUniqueWithoutProject_managerInput | ProjectUpsertWithWhereUniqueWithoutProject_managerInput[]
+    createMany?: ProjectCreateManyProject_managerInputEnvelope
     set?: ProjectWhereUniqueInput | ProjectWhereUniqueInput[]
     disconnect?: ProjectWhereUniqueInput | ProjectWhereUniqueInput[]
     delete?: ProjectWhereUniqueInput | ProjectWhereUniqueInput[]
     connect?: ProjectWhereUniqueInput | ProjectWhereUniqueInput[]
-    update?: ProjectUpdateWithWhereUniqueWithoutOwnerInput | ProjectUpdateWithWhereUniqueWithoutOwnerInput[]
-    updateMany?: ProjectUpdateManyWithWhereWithoutOwnerInput | ProjectUpdateManyWithWhereWithoutOwnerInput[]
+    update?: ProjectUpdateWithWhereUniqueWithoutProject_managerInput | ProjectUpdateWithWhereUniqueWithoutProject_managerInput[]
+    updateMany?: ProjectUpdateManyWithWhereWithoutProject_managerInput | ProjectUpdateManyWithWhereWithoutProject_managerInput[]
     deleteMany?: ProjectScalarWhereInput | ProjectScalarWhereInput[]
   }
 
@@ -50128,6 +50204,13 @@ export namespace Prisma {
     not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
   }
 
+  export type NestedEnumUserTypesFilter<$PrismaModel = never> = {
+    equals?: $Enums.UserTypes | EnumUserTypesFieldRefInput<$PrismaModel>
+    in?: $Enums.UserTypes[] | ListEnumUserTypesFieldRefInput<$PrismaModel>
+    notIn?: $Enums.UserTypes[] | ListEnumUserTypesFieldRefInput<$PrismaModel>
+    not?: NestedEnumUserTypesFilter<$PrismaModel> | $Enums.UserTypes
+  }
+
   export type NestedEnumAccountStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.AccountStatus | EnumAccountStatusFieldRefInput<$PrismaModel>
     in?: $Enums.AccountStatus[] | ListEnumAccountStatusFieldRefInput<$PrismaModel>
@@ -50222,6 +50305,16 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedDateTimeNullableFilter<$PrismaModel>
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  }
+
+  export type NestedEnumUserTypesWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.UserTypes | EnumUserTypesFieldRefInput<$PrismaModel>
+    in?: $Enums.UserTypes[] | ListEnumUserTypesFieldRefInput<$PrismaModel>
+    notIn?: $Enums.UserTypes[] | ListEnumUserTypesFieldRefInput<$PrismaModel>
+    not?: NestedEnumUserTypesWithAggregatesFilter<$PrismaModel> | $Enums.UserTypes
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumUserTypesFilter<$PrismaModel>
+    _max?: NestedEnumUserTypesFilter<$PrismaModel>
   }
 
   export type NestedEnumAccountStatusWithAggregatesFilter<$PrismaModel = never> = {
@@ -50822,7 +50915,7 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
-  export type ProjectCreateWithoutOwnerInput = {
+  export type ProjectCreateWithoutProject_managerInput = {
     id?: string
     name: string
     description?: string | null
@@ -50841,7 +50934,7 @@ export namespace Prisma {
     attachments?: ProjectAttachmentCreateNestedManyWithoutProjectInput
   }
 
-  export type ProjectUncheckedCreateWithoutOwnerInput = {
+  export type ProjectUncheckedCreateWithoutProject_managerInput = {
     id?: string
     name: string
     description?: string | null
@@ -50860,13 +50953,13 @@ export namespace Prisma {
     attachments?: ProjectAttachmentUncheckedCreateNestedManyWithoutProjectInput
   }
 
-  export type ProjectCreateOrConnectWithoutOwnerInput = {
+  export type ProjectCreateOrConnectWithoutProject_managerInput = {
     where: ProjectWhereUniqueInput
-    create: XOR<ProjectCreateWithoutOwnerInput, ProjectUncheckedCreateWithoutOwnerInput>
+    create: XOR<ProjectCreateWithoutProject_managerInput, ProjectUncheckedCreateWithoutProject_managerInput>
   }
 
-  export type ProjectCreateManyOwnerInputEnvelope = {
-    data: ProjectCreateManyOwnerInput | ProjectCreateManyOwnerInput[]
+  export type ProjectCreateManyProject_managerInputEnvelope = {
+    data: ProjectCreateManyProject_managerInput | ProjectCreateManyProject_managerInput[]
     skipDuplicates?: boolean
   }
 
@@ -51650,20 +51743,20 @@ export namespace Prisma {
     joinedAt?: DateTimeFilter<"WorkspaceMember"> | Date | string
   }
 
-  export type ProjectUpsertWithWhereUniqueWithoutOwnerInput = {
+  export type ProjectUpsertWithWhereUniqueWithoutProject_managerInput = {
     where: ProjectWhereUniqueInput
-    update: XOR<ProjectUpdateWithoutOwnerInput, ProjectUncheckedUpdateWithoutOwnerInput>
-    create: XOR<ProjectCreateWithoutOwnerInput, ProjectUncheckedCreateWithoutOwnerInput>
+    update: XOR<ProjectUpdateWithoutProject_managerInput, ProjectUncheckedUpdateWithoutProject_managerInput>
+    create: XOR<ProjectCreateWithoutProject_managerInput, ProjectUncheckedCreateWithoutProject_managerInput>
   }
 
-  export type ProjectUpdateWithWhereUniqueWithoutOwnerInput = {
+  export type ProjectUpdateWithWhereUniqueWithoutProject_managerInput = {
     where: ProjectWhereUniqueInput
-    data: XOR<ProjectUpdateWithoutOwnerInput, ProjectUncheckedUpdateWithoutOwnerInput>
+    data: XOR<ProjectUpdateWithoutProject_managerInput, ProjectUncheckedUpdateWithoutProject_managerInput>
   }
 
-  export type ProjectUpdateManyWithWhereWithoutOwnerInput = {
+  export type ProjectUpdateManyWithWhereWithoutProject_managerInput = {
     where: ProjectScalarWhereInput
-    data: XOR<ProjectUpdateManyMutationInput, ProjectUncheckedUpdateManyWithoutOwnerInput>
+    data: XOR<ProjectUpdateManyMutationInput, ProjectUncheckedUpdateManyWithoutProject_managerInput>
   }
 
   export type ProjectScalarWhereInput = {
@@ -51677,7 +51770,7 @@ export namespace Prisma {
     status?: EnumProjectStatusFilter<"Project"> | $Enums.ProjectStatus
     start_date?: DateTimeNullableFilter<"Project"> | Date | string | null
     end_date?: DateTimeNullableFilter<"Project"> | Date | string | null
-    team_lead?: StringFilter<"Project"> | string
+    manager_id?: StringFilter<"Project"> | string
     workspaceId?: StringFilter<"Project"> | string
     progress?: IntFilter<"Project"> | number
     createdAt?: DateTimeFilter<"Project"> | Date | string
@@ -52138,6 +52231,7 @@ export namespace Prisma {
     image?: string
     emailVerified?: boolean
     emailVerifiedAt?: Date | string | null
+    userType?: $Enums.UserTypes
     status?: $Enums.AccountStatus
     failedLoginAttempts?: number
     lockUntil?: Date | string | null
@@ -52153,7 +52247,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountCreateNestedManyWithoutUserInput
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     workspaces?: WorkspaceMemberCreateNestedManyWithoutUserInput
-    projects?: ProjectCreateNestedManyWithoutOwnerInput
+    projects?: ProjectCreateNestedManyWithoutProject_managerInput
     tasks?: TaskCreateNestedManyWithoutAssigneeInput
     comments?: CommentCreateNestedManyWithoutAuthorInput
     commentReactions?: CommentReactionCreateNestedManyWithoutUserInput
@@ -52179,6 +52273,7 @@ export namespace Prisma {
     image?: string
     emailVerified?: boolean
     emailVerifiedAt?: Date | string | null
+    userType?: $Enums.UserTypes
     status?: $Enums.AccountStatus
     failedLoginAttempts?: number
     lockUntil?: Date | string | null
@@ -52194,7 +52289,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     workspaces?: WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
-    projects?: ProjectUncheckedCreateNestedManyWithoutOwnerInput
+    projects?: ProjectUncheckedCreateNestedManyWithoutProject_managerInput
     tasks?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
     comments?: CommentUncheckedCreateNestedManyWithoutAuthorInput
     commentReactions?: CommentReactionUncheckedCreateNestedManyWithoutUserInput
@@ -52261,6 +52356,7 @@ export namespace Prisma {
     image?: StringFieldUpdateOperationsInput | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    userType?: EnumUserTypesFieldUpdateOperationsInput | $Enums.UserTypes
     status?: EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
     failedLoginAttempts?: IntFieldUpdateOperationsInput | number
     lockUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -52276,7 +52372,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountUpdateManyWithoutUserNestedInput
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     workspaces?: WorkspaceMemberUpdateManyWithoutUserNestedInput
-    projects?: ProjectUpdateManyWithoutOwnerNestedInput
+    projects?: ProjectUpdateManyWithoutProject_managerNestedInput
     tasks?: TaskUpdateManyWithoutAssigneeNestedInput
     comments?: CommentUpdateManyWithoutAuthorNestedInput
     commentReactions?: CommentReactionUpdateManyWithoutUserNestedInput
@@ -52302,6 +52398,7 @@ export namespace Prisma {
     image?: StringFieldUpdateOperationsInput | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    userType?: EnumUserTypesFieldUpdateOperationsInput | $Enums.UserTypes
     status?: EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
     failedLoginAttempts?: IntFieldUpdateOperationsInput | number
     lockUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -52317,7 +52414,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     workspaces?: WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
-    projects?: ProjectUncheckedUpdateManyWithoutOwnerNestedInput
+    projects?: ProjectUncheckedUpdateManyWithoutProject_managerNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
     comments?: CommentUncheckedUpdateManyWithoutAuthorNestedInput
     commentReactions?: CommentReactionUncheckedUpdateManyWithoutUserNestedInput
@@ -52409,6 +52506,7 @@ export namespace Prisma {
     image?: string
     emailVerified?: boolean
     emailVerifiedAt?: Date | string | null
+    userType?: $Enums.UserTypes
     status?: $Enums.AccountStatus
     failedLoginAttempts?: number
     lockUntil?: Date | string | null
@@ -52424,7 +52522,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountCreateNestedManyWithoutUserInput
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     workspaces?: WorkspaceMemberCreateNestedManyWithoutUserInput
-    projects?: ProjectCreateNestedManyWithoutOwnerInput
+    projects?: ProjectCreateNestedManyWithoutProject_managerInput
     tasks?: TaskCreateNestedManyWithoutAssigneeInput
     comments?: CommentCreateNestedManyWithoutAuthorInput
     commentReactions?: CommentReactionCreateNestedManyWithoutUserInput
@@ -52450,6 +52548,7 @@ export namespace Prisma {
     image?: string
     emailVerified?: boolean
     emailVerifiedAt?: Date | string | null
+    userType?: $Enums.UserTypes
     status?: $Enums.AccountStatus
     failedLoginAttempts?: number
     lockUntil?: Date | string | null
@@ -52465,7 +52564,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     workspaces?: WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
-    projects?: ProjectUncheckedCreateNestedManyWithoutOwnerInput
+    projects?: ProjectUncheckedCreateNestedManyWithoutProject_managerInput
     tasks?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
     comments?: CommentUncheckedCreateNestedManyWithoutAuthorInput
     commentReactions?: CommentReactionUncheckedCreateNestedManyWithoutUserInput
@@ -52548,6 +52647,7 @@ export namespace Prisma {
     image?: StringFieldUpdateOperationsInput | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    userType?: EnumUserTypesFieldUpdateOperationsInput | $Enums.UserTypes
     status?: EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
     failedLoginAttempts?: IntFieldUpdateOperationsInput | number
     lockUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -52563,7 +52663,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountUpdateManyWithoutUserNestedInput
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     workspaces?: WorkspaceMemberUpdateManyWithoutUserNestedInput
-    projects?: ProjectUpdateManyWithoutOwnerNestedInput
+    projects?: ProjectUpdateManyWithoutProject_managerNestedInput
     tasks?: TaskUpdateManyWithoutAssigneeNestedInput
     comments?: CommentUpdateManyWithoutAuthorNestedInput
     commentReactions?: CommentReactionUpdateManyWithoutUserNestedInput
@@ -52589,6 +52689,7 @@ export namespace Prisma {
     image?: StringFieldUpdateOperationsInput | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    userType?: EnumUserTypesFieldUpdateOperationsInput | $Enums.UserTypes
     status?: EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
     failedLoginAttempts?: IntFieldUpdateOperationsInput | number
     lockUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -52604,7 +52705,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     workspaces?: WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
-    projects?: ProjectUncheckedUpdateManyWithoutOwnerNestedInput
+    projects?: ProjectUncheckedUpdateManyWithoutProject_managerNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
     comments?: CommentUncheckedUpdateManyWithoutAuthorNestedInput
     commentReactions?: CommentReactionUncheckedUpdateManyWithoutUserNestedInput
@@ -52630,6 +52731,7 @@ export namespace Prisma {
     image?: string
     emailVerified?: boolean
     emailVerifiedAt?: Date | string | null
+    userType?: $Enums.UserTypes
     status?: $Enums.AccountStatus
     failedLoginAttempts?: number
     lockUntil?: Date | string | null
@@ -52645,7 +52747,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountCreateNestedManyWithoutUserInput
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     workspaces?: WorkspaceMemberCreateNestedManyWithoutUserInput
-    projects?: ProjectCreateNestedManyWithoutOwnerInput
+    projects?: ProjectCreateNestedManyWithoutProject_managerInput
     tasks?: TaskCreateNestedManyWithoutAssigneeInput
     comments?: CommentCreateNestedManyWithoutAuthorInput
     commentReactions?: CommentReactionCreateNestedManyWithoutUserInput
@@ -52671,6 +52773,7 @@ export namespace Prisma {
     image?: string
     emailVerified?: boolean
     emailVerifiedAt?: Date | string | null
+    userType?: $Enums.UserTypes
     status?: $Enums.AccountStatus
     failedLoginAttempts?: number
     lockUntil?: Date | string | null
@@ -52686,7 +52789,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     workspaces?: WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
-    projects?: ProjectUncheckedCreateNestedManyWithoutOwnerInput
+    projects?: ProjectUncheckedCreateNestedManyWithoutProject_managerInput
     tasks?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
     comments?: CommentUncheckedCreateNestedManyWithoutAuthorInput
     commentReactions?: CommentReactionUncheckedCreateNestedManyWithoutUserInput
@@ -52728,6 +52831,7 @@ export namespace Prisma {
     image?: StringFieldUpdateOperationsInput | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    userType?: EnumUserTypesFieldUpdateOperationsInput | $Enums.UserTypes
     status?: EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
     failedLoginAttempts?: IntFieldUpdateOperationsInput | number
     lockUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -52743,7 +52847,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountUpdateManyWithoutUserNestedInput
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     workspaces?: WorkspaceMemberUpdateManyWithoutUserNestedInput
-    projects?: ProjectUpdateManyWithoutOwnerNestedInput
+    projects?: ProjectUpdateManyWithoutProject_managerNestedInput
     tasks?: TaskUpdateManyWithoutAssigneeNestedInput
     comments?: CommentUpdateManyWithoutAuthorNestedInput
     commentReactions?: CommentReactionUpdateManyWithoutUserNestedInput
@@ -52769,6 +52873,7 @@ export namespace Prisma {
     image?: StringFieldUpdateOperationsInput | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    userType?: EnumUserTypesFieldUpdateOperationsInput | $Enums.UserTypes
     status?: EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
     failedLoginAttempts?: IntFieldUpdateOperationsInput | number
     lockUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -52784,7 +52889,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     workspaces?: WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
-    projects?: ProjectUncheckedUpdateManyWithoutOwnerNestedInput
+    projects?: ProjectUncheckedUpdateManyWithoutProject_managerNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
     comments?: CommentUncheckedUpdateManyWithoutAuthorNestedInput
     commentReactions?: CommentReactionUncheckedUpdateManyWithoutUserNestedInput
@@ -52810,6 +52915,7 @@ export namespace Prisma {
     image?: string
     emailVerified?: boolean
     emailVerifiedAt?: Date | string | null
+    userType?: $Enums.UserTypes
     status?: $Enums.AccountStatus
     failedLoginAttempts?: number
     lockUntil?: Date | string | null
@@ -52825,7 +52931,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountCreateNestedManyWithoutUserInput
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     workspaces?: WorkspaceMemberCreateNestedManyWithoutUserInput
-    projects?: ProjectCreateNestedManyWithoutOwnerInput
+    projects?: ProjectCreateNestedManyWithoutProject_managerInput
     tasks?: TaskCreateNestedManyWithoutAssigneeInput
     comments?: CommentCreateNestedManyWithoutAuthorInput
     commentReactions?: CommentReactionCreateNestedManyWithoutUserInput
@@ -52851,6 +52957,7 @@ export namespace Prisma {
     image?: string
     emailVerified?: boolean
     emailVerifiedAt?: Date | string | null
+    userType?: $Enums.UserTypes
     status?: $Enums.AccountStatus
     failedLoginAttempts?: number
     lockUntil?: Date | string | null
@@ -52866,7 +52973,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     workspaces?: WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
-    projects?: ProjectUncheckedCreateNestedManyWithoutOwnerInput
+    projects?: ProjectUncheckedCreateNestedManyWithoutProject_managerInput
     tasks?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
     comments?: CommentUncheckedCreateNestedManyWithoutAuthorInput
     commentReactions?: CommentReactionUncheckedCreateNestedManyWithoutUserInput
@@ -52908,6 +53015,7 @@ export namespace Prisma {
     image?: StringFieldUpdateOperationsInput | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    userType?: EnumUserTypesFieldUpdateOperationsInput | $Enums.UserTypes
     status?: EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
     failedLoginAttempts?: IntFieldUpdateOperationsInput | number
     lockUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -52923,7 +53031,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountUpdateManyWithoutUserNestedInput
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     workspaces?: WorkspaceMemberUpdateManyWithoutUserNestedInput
-    projects?: ProjectUpdateManyWithoutOwnerNestedInput
+    projects?: ProjectUpdateManyWithoutProject_managerNestedInput
     tasks?: TaskUpdateManyWithoutAssigneeNestedInput
     comments?: CommentUpdateManyWithoutAuthorNestedInput
     commentReactions?: CommentReactionUpdateManyWithoutUserNestedInput
@@ -52949,6 +53057,7 @@ export namespace Prisma {
     image?: StringFieldUpdateOperationsInput | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    userType?: EnumUserTypesFieldUpdateOperationsInput | $Enums.UserTypes
     status?: EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
     failedLoginAttempts?: IntFieldUpdateOperationsInput | number
     lockUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -52964,7 +53073,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     workspaces?: WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
-    projects?: ProjectUncheckedUpdateManyWithoutOwnerNestedInput
+    projects?: ProjectUncheckedUpdateManyWithoutProject_managerNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
     comments?: CommentUncheckedUpdateManyWithoutAuthorNestedInput
     commentReactions?: CommentReactionUncheckedUpdateManyWithoutUserNestedInput
@@ -52990,6 +53099,7 @@ export namespace Prisma {
     image?: string
     emailVerified?: boolean
     emailVerifiedAt?: Date | string | null
+    userType?: $Enums.UserTypes
     status?: $Enums.AccountStatus
     failedLoginAttempts?: number
     lockUntil?: Date | string | null
@@ -53005,7 +53115,7 @@ export namespace Prisma {
     emailVerifications?: EmailVerificationCreateNestedManyWithoutUserInput
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     workspaces?: WorkspaceMemberCreateNestedManyWithoutUserInput
-    projects?: ProjectCreateNestedManyWithoutOwnerInput
+    projects?: ProjectCreateNestedManyWithoutProject_managerInput
     tasks?: TaskCreateNestedManyWithoutAssigneeInput
     comments?: CommentCreateNestedManyWithoutAuthorInput
     commentReactions?: CommentReactionCreateNestedManyWithoutUserInput
@@ -53031,6 +53141,7 @@ export namespace Prisma {
     image?: string
     emailVerified?: boolean
     emailVerifiedAt?: Date | string | null
+    userType?: $Enums.UserTypes
     status?: $Enums.AccountStatus
     failedLoginAttempts?: number
     lockUntil?: Date | string | null
@@ -53046,7 +53157,7 @@ export namespace Prisma {
     emailVerifications?: EmailVerificationUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     workspaces?: WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
-    projects?: ProjectUncheckedCreateNestedManyWithoutOwnerInput
+    projects?: ProjectUncheckedCreateNestedManyWithoutProject_managerInput
     tasks?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
     comments?: CommentUncheckedCreateNestedManyWithoutAuthorInput
     commentReactions?: CommentReactionUncheckedCreateNestedManyWithoutUserInput
@@ -53088,6 +53199,7 @@ export namespace Prisma {
     image?: StringFieldUpdateOperationsInput | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    userType?: EnumUserTypesFieldUpdateOperationsInput | $Enums.UserTypes
     status?: EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
     failedLoginAttempts?: IntFieldUpdateOperationsInput | number
     lockUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -53103,7 +53215,7 @@ export namespace Prisma {
     emailVerifications?: EmailVerificationUpdateManyWithoutUserNestedInput
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     workspaces?: WorkspaceMemberUpdateManyWithoutUserNestedInput
-    projects?: ProjectUpdateManyWithoutOwnerNestedInput
+    projects?: ProjectUpdateManyWithoutProject_managerNestedInput
     tasks?: TaskUpdateManyWithoutAssigneeNestedInput
     comments?: CommentUpdateManyWithoutAuthorNestedInput
     commentReactions?: CommentReactionUpdateManyWithoutUserNestedInput
@@ -53129,6 +53241,7 @@ export namespace Prisma {
     image?: StringFieldUpdateOperationsInput | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    userType?: EnumUserTypesFieldUpdateOperationsInput | $Enums.UserTypes
     status?: EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
     failedLoginAttempts?: IntFieldUpdateOperationsInput | number
     lockUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -53144,7 +53257,7 @@ export namespace Prisma {
     emailVerifications?: EmailVerificationUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     workspaces?: WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
-    projects?: ProjectUncheckedUpdateManyWithoutOwnerNestedInput
+    projects?: ProjectUncheckedUpdateManyWithoutProject_managerNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
     comments?: CommentUncheckedUpdateManyWithoutAuthorNestedInput
     commentReactions?: CommentReactionUncheckedUpdateManyWithoutUserNestedInput
@@ -53213,6 +53326,7 @@ export namespace Prisma {
     image?: string
     emailVerified?: boolean
     emailVerifiedAt?: Date | string | null
+    userType?: $Enums.UserTypes
     status?: $Enums.AccountStatus
     failedLoginAttempts?: number
     lockUntil?: Date | string | null
@@ -53228,7 +53342,7 @@ export namespace Prisma {
     emailVerifications?: EmailVerificationCreateNestedManyWithoutUserInput
     oauthAccounts?: OAuthAccountCreateNestedManyWithoutUserInput
     workspaces?: WorkspaceMemberCreateNestedManyWithoutUserInput
-    projects?: ProjectCreateNestedManyWithoutOwnerInput
+    projects?: ProjectCreateNestedManyWithoutProject_managerInput
     tasks?: TaskCreateNestedManyWithoutAssigneeInput
     comments?: CommentCreateNestedManyWithoutAuthorInput
     commentReactions?: CommentReactionCreateNestedManyWithoutUserInput
@@ -53254,6 +53368,7 @@ export namespace Prisma {
     image?: string
     emailVerified?: boolean
     emailVerifiedAt?: Date | string | null
+    userType?: $Enums.UserTypes
     status?: $Enums.AccountStatus
     failedLoginAttempts?: number
     lockUntil?: Date | string | null
@@ -53269,7 +53384,7 @@ export namespace Prisma {
     emailVerifications?: EmailVerificationUncheckedCreateNestedManyWithoutUserInput
     oauthAccounts?: OAuthAccountUncheckedCreateNestedManyWithoutUserInput
     workspaces?: WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
-    projects?: ProjectUncheckedCreateNestedManyWithoutOwnerInput
+    projects?: ProjectUncheckedCreateNestedManyWithoutProject_managerInput
     tasks?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
     comments?: CommentUncheckedCreateNestedManyWithoutAuthorInput
     commentReactions?: CommentReactionUncheckedCreateNestedManyWithoutUserInput
@@ -53360,6 +53475,7 @@ export namespace Prisma {
     image?: StringFieldUpdateOperationsInput | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    userType?: EnumUserTypesFieldUpdateOperationsInput | $Enums.UserTypes
     status?: EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
     failedLoginAttempts?: IntFieldUpdateOperationsInput | number
     lockUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -53375,7 +53491,7 @@ export namespace Prisma {
     emailVerifications?: EmailVerificationUpdateManyWithoutUserNestedInput
     oauthAccounts?: OAuthAccountUpdateManyWithoutUserNestedInput
     workspaces?: WorkspaceMemberUpdateManyWithoutUserNestedInput
-    projects?: ProjectUpdateManyWithoutOwnerNestedInput
+    projects?: ProjectUpdateManyWithoutProject_managerNestedInput
     tasks?: TaskUpdateManyWithoutAssigneeNestedInput
     comments?: CommentUpdateManyWithoutAuthorNestedInput
     commentReactions?: CommentReactionUpdateManyWithoutUserNestedInput
@@ -53401,6 +53517,7 @@ export namespace Prisma {
     image?: StringFieldUpdateOperationsInput | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    userType?: EnumUserTypesFieldUpdateOperationsInput | $Enums.UserTypes
     status?: EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
     failedLoginAttempts?: IntFieldUpdateOperationsInput | number
     lockUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -53416,7 +53533,7 @@ export namespace Prisma {
     emailVerifications?: EmailVerificationUncheckedUpdateManyWithoutUserNestedInput
     oauthAccounts?: OAuthAccountUncheckedUpdateManyWithoutUserNestedInput
     workspaces?: WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
-    projects?: ProjectUncheckedUpdateManyWithoutOwnerNestedInput
+    projects?: ProjectUncheckedUpdateManyWithoutProject_managerNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
     comments?: CommentUncheckedUpdateManyWithoutAuthorNestedInput
     commentReactions?: CommentReactionUncheckedUpdateManyWithoutUserNestedInput
@@ -53442,6 +53559,7 @@ export namespace Prisma {
     image?: string
     emailVerified?: boolean
     emailVerifiedAt?: Date | string | null
+    userType?: $Enums.UserTypes
     status?: $Enums.AccountStatus
     failedLoginAttempts?: number
     lockUntil?: Date | string | null
@@ -53457,7 +53575,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountCreateNestedManyWithoutUserInput
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     workspaces?: WorkspaceMemberCreateNestedManyWithoutUserInput
-    projects?: ProjectCreateNestedManyWithoutOwnerInput
+    projects?: ProjectCreateNestedManyWithoutProject_managerInput
     tasks?: TaskCreateNestedManyWithoutAssigneeInput
     comments?: CommentCreateNestedManyWithoutAuthorInput
     commentReactions?: CommentReactionCreateNestedManyWithoutUserInput
@@ -53483,6 +53601,7 @@ export namespace Prisma {
     image?: string
     emailVerified?: boolean
     emailVerifiedAt?: Date | string | null
+    userType?: $Enums.UserTypes
     status?: $Enums.AccountStatus
     failedLoginAttempts?: number
     lockUntil?: Date | string | null
@@ -53498,7 +53617,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     workspaces?: WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
-    projects?: ProjectUncheckedCreateNestedManyWithoutOwnerInput
+    projects?: ProjectUncheckedCreateNestedManyWithoutProject_managerInput
     tasks?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
     comments?: CommentUncheckedCreateNestedManyWithoutAuthorInput
     commentReactions?: CommentReactionUncheckedCreateNestedManyWithoutUserInput
@@ -53640,6 +53759,7 @@ export namespace Prisma {
     image?: StringFilter<"User"> | string
     emailVerified?: BoolFilter<"User"> | boolean
     emailVerifiedAt?: DateTimeNullableFilter<"User"> | Date | string | null
+    userType?: EnumUserTypesFilter<"User"> | $Enums.UserTypes
     status?: EnumAccountStatusFilter<"User"> | $Enums.AccountStatus
     failedLoginAttempts?: IntFilter<"User"> | number
     lockUntil?: DateTimeNullableFilter<"User"> | Date | string | null
@@ -53901,6 +54021,7 @@ export namespace Prisma {
     image?: string
     emailVerified?: boolean
     emailVerifiedAt?: Date | string | null
+    userType?: $Enums.UserTypes
     status?: $Enums.AccountStatus
     failedLoginAttempts?: number
     lockUntil?: Date | string | null
@@ -53917,7 +54038,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountCreateNestedManyWithoutUserInput
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     workspaces?: WorkspaceMemberCreateNestedManyWithoutUserInput
-    projects?: ProjectCreateNestedManyWithoutOwnerInput
+    projects?: ProjectCreateNestedManyWithoutProject_managerInput
     tasks?: TaskCreateNestedManyWithoutAssigneeInput
     comments?: CommentCreateNestedManyWithoutAuthorInput
     commentReactions?: CommentReactionCreateNestedManyWithoutUserInput
@@ -53942,6 +54063,7 @@ export namespace Prisma {
     image?: string
     emailVerified?: boolean
     emailVerifiedAt?: Date | string | null
+    userType?: $Enums.UserTypes
     status?: $Enums.AccountStatus
     failedLoginAttempts?: number
     lockUntil?: Date | string | null
@@ -53958,7 +54080,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     workspaces?: WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
-    projects?: ProjectUncheckedCreateNestedManyWithoutOwnerInput
+    projects?: ProjectUncheckedCreateNestedManyWithoutProject_managerInput
     tasks?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
     comments?: CommentUncheckedCreateNestedManyWithoutAuthorInput
     commentReactions?: CommentReactionUncheckedCreateNestedManyWithoutUserInput
@@ -54056,7 +54178,7 @@ export namespace Prisma {
     deletedAt?: Date | string | null
     deletedById?: string | null
     members?: ProjectMemberCreateNestedManyWithoutProjectInput
-    owner: UserCreateNestedOneWithoutProjectsInput
+    project_manager: UserCreateNestedOneWithoutProjectsInput
     tasks?: TaskCreateNestedManyWithoutProjectInput
     attachments?: ProjectAttachmentCreateNestedManyWithoutProjectInput
   }
@@ -54069,7 +54191,7 @@ export namespace Prisma {
     status?: $Enums.ProjectStatus
     start_date?: Date | string | null
     end_date?: Date | string | null
-    team_lead: string
+    manager_id: string
     progress?: number
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -54253,6 +54375,7 @@ export namespace Prisma {
     image?: StringFieldUpdateOperationsInput | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    userType?: EnumUserTypesFieldUpdateOperationsInput | $Enums.UserTypes
     status?: EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
     failedLoginAttempts?: IntFieldUpdateOperationsInput | number
     lockUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -54269,7 +54392,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountUpdateManyWithoutUserNestedInput
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     workspaces?: WorkspaceMemberUpdateManyWithoutUserNestedInput
-    projects?: ProjectUpdateManyWithoutOwnerNestedInput
+    projects?: ProjectUpdateManyWithoutProject_managerNestedInput
     tasks?: TaskUpdateManyWithoutAssigneeNestedInput
     comments?: CommentUpdateManyWithoutAuthorNestedInput
     commentReactions?: CommentReactionUpdateManyWithoutUserNestedInput
@@ -54294,6 +54417,7 @@ export namespace Prisma {
     image?: StringFieldUpdateOperationsInput | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    userType?: EnumUserTypesFieldUpdateOperationsInput | $Enums.UserTypes
     status?: EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
     failedLoginAttempts?: IntFieldUpdateOperationsInput | number
     lockUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -54310,7 +54434,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     workspaces?: WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
-    projects?: ProjectUncheckedUpdateManyWithoutOwnerNestedInput
+    projects?: ProjectUncheckedUpdateManyWithoutProject_managerNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
     comments?: CommentUncheckedUpdateManyWithoutAuthorNestedInput
     commentReactions?: CommentReactionUncheckedUpdateManyWithoutUserNestedInput
@@ -54472,6 +54596,7 @@ export namespace Prisma {
     image?: string
     emailVerified?: boolean
     emailVerifiedAt?: Date | string | null
+    userType?: $Enums.UserTypes
     status?: $Enums.AccountStatus
     failedLoginAttempts?: number
     lockUntil?: Date | string | null
@@ -54487,7 +54612,7 @@ export namespace Prisma {
     emailVerifications?: EmailVerificationCreateNestedManyWithoutUserInput
     oauthAccounts?: OAuthAccountCreateNestedManyWithoutUserInput
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
-    projects?: ProjectCreateNestedManyWithoutOwnerInput
+    projects?: ProjectCreateNestedManyWithoutProject_managerInput
     tasks?: TaskCreateNestedManyWithoutAssigneeInput
     comments?: CommentCreateNestedManyWithoutAuthorInput
     commentReactions?: CommentReactionCreateNestedManyWithoutUserInput
@@ -54513,6 +54638,7 @@ export namespace Prisma {
     image?: string
     emailVerified?: boolean
     emailVerifiedAt?: Date | string | null
+    userType?: $Enums.UserTypes
     status?: $Enums.AccountStatus
     failedLoginAttempts?: number
     lockUntil?: Date | string | null
@@ -54528,7 +54654,7 @@ export namespace Prisma {
     emailVerifications?: EmailVerificationUncheckedCreateNestedManyWithoutUserInput
     oauthAccounts?: OAuthAccountUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
-    projects?: ProjectUncheckedCreateNestedManyWithoutOwnerInput
+    projects?: ProjectUncheckedCreateNestedManyWithoutProject_managerInput
     tasks?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
     comments?: CommentUncheckedCreateNestedManyWithoutAuthorInput
     commentReactions?: CommentReactionUncheckedCreateNestedManyWithoutUserInput
@@ -54646,6 +54772,7 @@ export namespace Prisma {
     image?: StringFieldUpdateOperationsInput | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    userType?: EnumUserTypesFieldUpdateOperationsInput | $Enums.UserTypes
     status?: EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
     failedLoginAttempts?: IntFieldUpdateOperationsInput | number
     lockUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -54661,7 +54788,7 @@ export namespace Prisma {
     emailVerifications?: EmailVerificationUpdateManyWithoutUserNestedInput
     oauthAccounts?: OAuthAccountUpdateManyWithoutUserNestedInput
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
-    projects?: ProjectUpdateManyWithoutOwnerNestedInput
+    projects?: ProjectUpdateManyWithoutProject_managerNestedInput
     tasks?: TaskUpdateManyWithoutAssigneeNestedInput
     comments?: CommentUpdateManyWithoutAuthorNestedInput
     commentReactions?: CommentReactionUpdateManyWithoutUserNestedInput
@@ -54687,6 +54814,7 @@ export namespace Prisma {
     image?: StringFieldUpdateOperationsInput | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    userType?: EnumUserTypesFieldUpdateOperationsInput | $Enums.UserTypes
     status?: EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
     failedLoginAttempts?: IntFieldUpdateOperationsInput | number
     lockUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -54702,7 +54830,7 @@ export namespace Prisma {
     emailVerifications?: EmailVerificationUncheckedUpdateManyWithoutUserNestedInput
     oauthAccounts?: OAuthAccountUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
-    projects?: ProjectUncheckedUpdateManyWithoutOwnerNestedInput
+    projects?: ProjectUncheckedUpdateManyWithoutProject_managerNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
     comments?: CommentUncheckedUpdateManyWithoutAuthorNestedInput
     commentReactions?: CommentReactionUncheckedUpdateManyWithoutUserNestedInput
@@ -54859,6 +54987,7 @@ export namespace Prisma {
     image?: string
     emailVerified?: boolean
     emailVerifiedAt?: Date | string | null
+    userType?: $Enums.UserTypes
     status?: $Enums.AccountStatus
     failedLoginAttempts?: number
     lockUntil?: Date | string | null
@@ -54875,7 +55004,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountCreateNestedManyWithoutUserInput
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     workspaces?: WorkspaceMemberCreateNestedManyWithoutUserInput
-    projects?: ProjectCreateNestedManyWithoutOwnerInput
+    projects?: ProjectCreateNestedManyWithoutProject_managerInput
     tasks?: TaskCreateNestedManyWithoutAssigneeInput
     comments?: CommentCreateNestedManyWithoutAuthorInput
     commentReactions?: CommentReactionCreateNestedManyWithoutUserInput
@@ -54900,6 +55029,7 @@ export namespace Prisma {
     image?: string
     emailVerified?: boolean
     emailVerifiedAt?: Date | string | null
+    userType?: $Enums.UserTypes
     status?: $Enums.AccountStatus
     failedLoginAttempts?: number
     lockUntil?: Date | string | null
@@ -54916,7 +55046,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     workspaces?: WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
-    projects?: ProjectUncheckedCreateNestedManyWithoutOwnerInput
+    projects?: ProjectUncheckedCreateNestedManyWithoutProject_managerInput
     tasks?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
     comments?: CommentUncheckedCreateNestedManyWithoutAuthorInput
     commentReactions?: CommentReactionUncheckedCreateNestedManyWithoutUserInput
@@ -54946,6 +55076,7 @@ export namespace Prisma {
     image?: string
     emailVerified?: boolean
     emailVerifiedAt?: Date | string | null
+    userType?: $Enums.UserTypes
     status?: $Enums.AccountStatus
     failedLoginAttempts?: number
     lockUntil?: Date | string | null
@@ -54962,7 +55093,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountCreateNestedManyWithoutUserInput
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     workspaces?: WorkspaceMemberCreateNestedManyWithoutUserInput
-    projects?: ProjectCreateNestedManyWithoutOwnerInput
+    projects?: ProjectCreateNestedManyWithoutProject_managerInput
     tasks?: TaskCreateNestedManyWithoutAssigneeInput
     comments?: CommentCreateNestedManyWithoutAuthorInput
     commentReactions?: CommentReactionCreateNestedManyWithoutUserInput
@@ -54987,6 +55118,7 @@ export namespace Prisma {
     image?: string
     emailVerified?: boolean
     emailVerifiedAt?: Date | string | null
+    userType?: $Enums.UserTypes
     status?: $Enums.AccountStatus
     failedLoginAttempts?: number
     lockUntil?: Date | string | null
@@ -55003,7 +55135,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     workspaces?: WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
-    projects?: ProjectUncheckedCreateNestedManyWithoutOwnerInput
+    projects?: ProjectUncheckedCreateNestedManyWithoutProject_managerInput
     tasks?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
     comments?: CommentUncheckedCreateNestedManyWithoutAuthorInput
     commentReactions?: CommentReactionUncheckedCreateNestedManyWithoutUserInput
@@ -55093,6 +55225,7 @@ export namespace Prisma {
     image?: StringFieldUpdateOperationsInput | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    userType?: EnumUserTypesFieldUpdateOperationsInput | $Enums.UserTypes
     status?: EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
     failedLoginAttempts?: IntFieldUpdateOperationsInput | number
     lockUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -55109,7 +55242,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountUpdateManyWithoutUserNestedInput
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     workspaces?: WorkspaceMemberUpdateManyWithoutUserNestedInput
-    projects?: ProjectUpdateManyWithoutOwnerNestedInput
+    projects?: ProjectUpdateManyWithoutProject_managerNestedInput
     tasks?: TaskUpdateManyWithoutAssigneeNestedInput
     comments?: CommentUpdateManyWithoutAuthorNestedInput
     commentReactions?: CommentReactionUpdateManyWithoutUserNestedInput
@@ -55134,6 +55267,7 @@ export namespace Prisma {
     image?: StringFieldUpdateOperationsInput | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    userType?: EnumUserTypesFieldUpdateOperationsInput | $Enums.UserTypes
     status?: EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
     failedLoginAttempts?: IntFieldUpdateOperationsInput | number
     lockUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -55150,7 +55284,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     workspaces?: WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
-    projects?: ProjectUncheckedUpdateManyWithoutOwnerNestedInput
+    projects?: ProjectUncheckedUpdateManyWithoutProject_managerNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
     comments?: CommentUncheckedUpdateManyWithoutAuthorNestedInput
     commentReactions?: CommentReactionUncheckedUpdateManyWithoutUserNestedInput
@@ -55186,6 +55320,7 @@ export namespace Prisma {
     image?: StringFieldUpdateOperationsInput | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    userType?: EnumUserTypesFieldUpdateOperationsInput | $Enums.UserTypes
     status?: EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
     failedLoginAttempts?: IntFieldUpdateOperationsInput | number
     lockUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -55202,7 +55337,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountUpdateManyWithoutUserNestedInput
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     workspaces?: WorkspaceMemberUpdateManyWithoutUserNestedInput
-    projects?: ProjectUpdateManyWithoutOwnerNestedInput
+    projects?: ProjectUpdateManyWithoutProject_managerNestedInput
     tasks?: TaskUpdateManyWithoutAssigneeNestedInput
     comments?: CommentUpdateManyWithoutAuthorNestedInput
     commentReactions?: CommentReactionUpdateManyWithoutUserNestedInput
@@ -55227,6 +55362,7 @@ export namespace Prisma {
     image?: StringFieldUpdateOperationsInput | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    userType?: EnumUserTypesFieldUpdateOperationsInput | $Enums.UserTypes
     status?: EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
     failedLoginAttempts?: IntFieldUpdateOperationsInput | number
     lockUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -55243,7 +55379,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     workspaces?: WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
-    projects?: ProjectUncheckedUpdateManyWithoutOwnerNestedInput
+    projects?: ProjectUncheckedUpdateManyWithoutProject_managerNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
     comments?: CommentUncheckedUpdateManyWithoutAuthorNestedInput
     commentReactions?: CommentReactionUncheckedUpdateManyWithoutUserNestedInput
@@ -55288,6 +55424,7 @@ export namespace Prisma {
     image?: string
     emailVerified?: boolean
     emailVerifiedAt?: Date | string | null
+    userType?: $Enums.UserTypes
     status?: $Enums.AccountStatus
     failedLoginAttempts?: number
     lockUntil?: Date | string | null
@@ -55329,6 +55466,7 @@ export namespace Prisma {
     image?: string
     emailVerified?: boolean
     emailVerifiedAt?: Date | string | null
+    userType?: $Enums.UserTypes
     status?: $Enums.AccountStatus
     failedLoginAttempts?: number
     lockUntil?: Date | string | null
@@ -55511,6 +55649,7 @@ export namespace Prisma {
     image?: StringFieldUpdateOperationsInput | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    userType?: EnumUserTypesFieldUpdateOperationsInput | $Enums.UserTypes
     status?: EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
     failedLoginAttempts?: IntFieldUpdateOperationsInput | number
     lockUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -55552,6 +55691,7 @@ export namespace Prisma {
     image?: StringFieldUpdateOperationsInput | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    userType?: EnumUserTypesFieldUpdateOperationsInput | $Enums.UserTypes
     status?: EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
     failedLoginAttempts?: IntFieldUpdateOperationsInput | number
     lockUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -55684,6 +55824,7 @@ export namespace Prisma {
     image?: string
     emailVerified?: boolean
     emailVerifiedAt?: Date | string | null
+    userType?: $Enums.UserTypes
     status?: $Enums.AccountStatus
     failedLoginAttempts?: number
     lockUntil?: Date | string | null
@@ -55700,7 +55841,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountCreateNestedManyWithoutUserInput
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     workspaces?: WorkspaceMemberCreateNestedManyWithoutUserInput
-    projects?: ProjectCreateNestedManyWithoutOwnerInput
+    projects?: ProjectCreateNestedManyWithoutProject_managerInput
     tasks?: TaskCreateNestedManyWithoutAssigneeInput
     comments?: CommentCreateNestedManyWithoutAuthorInput
     commentReactions?: CommentReactionCreateNestedManyWithoutUserInput
@@ -55725,6 +55866,7 @@ export namespace Prisma {
     image?: string
     emailVerified?: boolean
     emailVerifiedAt?: Date | string | null
+    userType?: $Enums.UserTypes
     status?: $Enums.AccountStatus
     failedLoginAttempts?: number
     lockUntil?: Date | string | null
@@ -55741,7 +55883,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     workspaces?: WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
-    projects?: ProjectUncheckedCreateNestedManyWithoutOwnerInput
+    projects?: ProjectUncheckedCreateNestedManyWithoutProject_managerInput
     tasks?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
     comments?: CommentUncheckedCreateNestedManyWithoutAuthorInput
     commentReactions?: CommentReactionUncheckedCreateNestedManyWithoutUserInput
@@ -55776,7 +55918,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     deletedById?: string | null
-    owner: UserCreateNestedOneWithoutProjectsInput
+    project_manager: UserCreateNestedOneWithoutProjectsInput
     workspace: WorkspaceCreateNestedOneWithoutProjectsInput
     tasks?: TaskCreateNestedManyWithoutProjectInput
     attachments?: ProjectAttachmentCreateNestedManyWithoutProjectInput
@@ -55790,7 +55932,7 @@ export namespace Prisma {
     status?: $Enums.ProjectStatus
     start_date?: Date | string | null
     end_date?: Date | string | null
-    team_lead: string
+    manager_id: string
     workspaceId: string
     progress?: number
     createdAt?: Date | string
@@ -55825,6 +55967,7 @@ export namespace Prisma {
     image?: StringFieldUpdateOperationsInput | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    userType?: EnumUserTypesFieldUpdateOperationsInput | $Enums.UserTypes
     status?: EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
     failedLoginAttempts?: IntFieldUpdateOperationsInput | number
     lockUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -55841,7 +55984,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountUpdateManyWithoutUserNestedInput
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     workspaces?: WorkspaceMemberUpdateManyWithoutUserNestedInput
-    projects?: ProjectUpdateManyWithoutOwnerNestedInput
+    projects?: ProjectUpdateManyWithoutProject_managerNestedInput
     tasks?: TaskUpdateManyWithoutAssigneeNestedInput
     comments?: CommentUpdateManyWithoutAuthorNestedInput
     commentReactions?: CommentReactionUpdateManyWithoutUserNestedInput
@@ -55866,6 +56009,7 @@ export namespace Prisma {
     image?: StringFieldUpdateOperationsInput | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    userType?: EnumUserTypesFieldUpdateOperationsInput | $Enums.UserTypes
     status?: EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
     failedLoginAttempts?: IntFieldUpdateOperationsInput | number
     lockUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -55882,7 +56026,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     workspaces?: WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
-    projects?: ProjectUncheckedUpdateManyWithoutOwnerNestedInput
+    projects?: ProjectUncheckedUpdateManyWithoutProject_managerNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
     comments?: CommentUncheckedUpdateManyWithoutAuthorNestedInput
     commentReactions?: CommentReactionUncheckedUpdateManyWithoutUserNestedInput
@@ -55923,7 +56067,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deletedById?: NullableStringFieldUpdateOperationsInput | string | null
-    owner?: UserUpdateOneRequiredWithoutProjectsNestedInput
+    project_manager?: UserUpdateOneRequiredWithoutProjectsNestedInput
     workspace?: WorkspaceUpdateOneRequiredWithoutProjectsNestedInput
     tasks?: TaskUpdateManyWithoutProjectNestedInput
     attachments?: ProjectAttachmentUpdateManyWithoutProjectNestedInput
@@ -55937,7 +56081,7 @@ export namespace Prisma {
     status?: EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
     start_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     end_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    team_lead?: StringFieldUpdateOperationsInput | string
+    manager_id?: StringFieldUpdateOperationsInput | string
     workspaceId?: StringFieldUpdateOperationsInput | string
     progress?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -55962,7 +56106,7 @@ export namespace Prisma {
     deletedAt?: Date | string | null
     deletedById?: string | null
     members?: ProjectMemberCreateNestedManyWithoutProjectInput
-    owner: UserCreateNestedOneWithoutProjectsInput
+    project_manager: UserCreateNestedOneWithoutProjectsInput
     workspace: WorkspaceCreateNestedOneWithoutProjectsInput
     attachments?: ProjectAttachmentCreateNestedManyWithoutProjectInput
   }
@@ -55975,7 +56119,7 @@ export namespace Prisma {
     status?: $Enums.ProjectStatus
     start_date?: Date | string | null
     end_date?: Date | string | null
-    team_lead: string
+    manager_id: string
     workspaceId: string
     progress?: number
     createdAt?: Date | string
@@ -55999,6 +56143,7 @@ export namespace Prisma {
     image?: string
     emailVerified?: boolean
     emailVerifiedAt?: Date | string | null
+    userType?: $Enums.UserTypes
     status?: $Enums.AccountStatus
     failedLoginAttempts?: number
     lockUntil?: Date | string | null
@@ -56015,7 +56160,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountCreateNestedManyWithoutUserInput
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     workspaces?: WorkspaceMemberCreateNestedManyWithoutUserInput
-    projects?: ProjectCreateNestedManyWithoutOwnerInput
+    projects?: ProjectCreateNestedManyWithoutProject_managerInput
     comments?: CommentCreateNestedManyWithoutAuthorInput
     commentReactions?: CommentReactionCreateNestedManyWithoutUserInput
     commentReads?: CommentReadCreateNestedManyWithoutUserInput
@@ -56040,6 +56185,7 @@ export namespace Prisma {
     image?: string
     emailVerified?: boolean
     emailVerifiedAt?: Date | string | null
+    userType?: $Enums.UserTypes
     status?: $Enums.AccountStatus
     failedLoginAttempts?: number
     lockUntil?: Date | string | null
@@ -56056,7 +56202,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     workspaces?: WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
-    projects?: ProjectUncheckedCreateNestedManyWithoutOwnerInput
+    projects?: ProjectUncheckedCreateNestedManyWithoutProject_managerInput
     comments?: CommentUncheckedCreateNestedManyWithoutAuthorInput
     commentReactions?: CommentReactionUncheckedCreateNestedManyWithoutUserInput
     commentReads?: CommentReadUncheckedCreateNestedManyWithoutUserInput
@@ -56171,7 +56317,7 @@ export namespace Prisma {
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deletedById?: NullableStringFieldUpdateOperationsInput | string | null
     members?: ProjectMemberUpdateManyWithoutProjectNestedInput
-    owner?: UserUpdateOneRequiredWithoutProjectsNestedInput
+    project_manager?: UserUpdateOneRequiredWithoutProjectsNestedInput
     workspace?: WorkspaceUpdateOneRequiredWithoutProjectsNestedInput
     attachments?: ProjectAttachmentUpdateManyWithoutProjectNestedInput
   }
@@ -56184,7 +56330,7 @@ export namespace Prisma {
     status?: EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
     start_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     end_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    team_lead?: StringFieldUpdateOperationsInput | string
+    manager_id?: StringFieldUpdateOperationsInput | string
     workspaceId?: StringFieldUpdateOperationsInput | string
     progress?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -56214,6 +56360,7 @@ export namespace Prisma {
     image?: StringFieldUpdateOperationsInput | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    userType?: EnumUserTypesFieldUpdateOperationsInput | $Enums.UserTypes
     status?: EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
     failedLoginAttempts?: IntFieldUpdateOperationsInput | number
     lockUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -56230,7 +56377,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountUpdateManyWithoutUserNestedInput
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     workspaces?: WorkspaceMemberUpdateManyWithoutUserNestedInput
-    projects?: ProjectUpdateManyWithoutOwnerNestedInput
+    projects?: ProjectUpdateManyWithoutProject_managerNestedInput
     comments?: CommentUpdateManyWithoutAuthorNestedInput
     commentReactions?: CommentReactionUpdateManyWithoutUserNestedInput
     commentReads?: CommentReadUpdateManyWithoutUserNestedInput
@@ -56255,6 +56402,7 @@ export namespace Prisma {
     image?: StringFieldUpdateOperationsInput | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    userType?: EnumUserTypesFieldUpdateOperationsInput | $Enums.UserTypes
     status?: EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
     failedLoginAttempts?: IntFieldUpdateOperationsInput | number
     lockUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -56271,7 +56419,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     workspaces?: WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
-    projects?: ProjectUncheckedUpdateManyWithoutOwnerNestedInput
+    projects?: ProjectUncheckedUpdateManyWithoutProject_managerNestedInput
     comments?: CommentUncheckedUpdateManyWithoutAuthorNestedInput
     commentReactions?: CommentReactionUncheckedUpdateManyWithoutUserNestedInput
     commentReads?: CommentReadUncheckedUpdateManyWithoutUserNestedInput
@@ -56377,6 +56525,7 @@ export namespace Prisma {
     image?: string
     emailVerified?: boolean
     emailVerifiedAt?: Date | string | null
+    userType?: $Enums.UserTypes
     status?: $Enums.AccountStatus
     failedLoginAttempts?: number
     lockUntil?: Date | string | null
@@ -56393,7 +56542,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountCreateNestedManyWithoutUserInput
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     workspaces?: WorkspaceMemberCreateNestedManyWithoutUserInput
-    projects?: ProjectCreateNestedManyWithoutOwnerInput
+    projects?: ProjectCreateNestedManyWithoutProject_managerInput
     tasks?: TaskCreateNestedManyWithoutAssigneeInput
     commentReactions?: CommentReactionCreateNestedManyWithoutUserInput
     commentReads?: CommentReadCreateNestedManyWithoutUserInput
@@ -56418,6 +56567,7 @@ export namespace Prisma {
     image?: string
     emailVerified?: boolean
     emailVerifiedAt?: Date | string | null
+    userType?: $Enums.UserTypes
     status?: $Enums.AccountStatus
     failedLoginAttempts?: number
     lockUntil?: Date | string | null
@@ -56434,7 +56584,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     workspaces?: WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
-    projects?: ProjectUncheckedCreateNestedManyWithoutOwnerInput
+    projects?: ProjectUncheckedCreateNestedManyWithoutProject_managerInput
     tasks?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
     commentReactions?: CommentReactionUncheckedCreateNestedManyWithoutUserInput
     commentReads?: CommentReadUncheckedCreateNestedManyWithoutUserInput
@@ -56699,6 +56849,7 @@ export namespace Prisma {
     image?: StringFieldUpdateOperationsInput | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    userType?: EnumUserTypesFieldUpdateOperationsInput | $Enums.UserTypes
     status?: EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
     failedLoginAttempts?: IntFieldUpdateOperationsInput | number
     lockUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -56715,7 +56866,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountUpdateManyWithoutUserNestedInput
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     workspaces?: WorkspaceMemberUpdateManyWithoutUserNestedInput
-    projects?: ProjectUpdateManyWithoutOwnerNestedInput
+    projects?: ProjectUpdateManyWithoutProject_managerNestedInput
     tasks?: TaskUpdateManyWithoutAssigneeNestedInput
     commentReactions?: CommentReactionUpdateManyWithoutUserNestedInput
     commentReads?: CommentReadUpdateManyWithoutUserNestedInput
@@ -56740,6 +56891,7 @@ export namespace Prisma {
     image?: StringFieldUpdateOperationsInput | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    userType?: EnumUserTypesFieldUpdateOperationsInput | $Enums.UserTypes
     status?: EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
     failedLoginAttempts?: IntFieldUpdateOperationsInput | number
     lockUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -56756,7 +56908,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     workspaces?: WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
-    projects?: ProjectUncheckedUpdateManyWithoutOwnerNestedInput
+    projects?: ProjectUncheckedUpdateManyWithoutProject_managerNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
     commentReactions?: CommentReactionUncheckedUpdateManyWithoutUserNestedInput
     commentReads?: CommentReadUncheckedUpdateManyWithoutUserNestedInput
@@ -56959,6 +57111,7 @@ export namespace Prisma {
     image?: string
     emailVerified?: boolean
     emailVerifiedAt?: Date | string | null
+    userType?: $Enums.UserTypes
     status?: $Enums.AccountStatus
     failedLoginAttempts?: number
     lockUntil?: Date | string | null
@@ -56975,7 +57128,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountCreateNestedManyWithoutUserInput
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     workspaces?: WorkspaceMemberCreateNestedManyWithoutUserInput
-    projects?: ProjectCreateNestedManyWithoutOwnerInput
+    projects?: ProjectCreateNestedManyWithoutProject_managerInput
     tasks?: TaskCreateNestedManyWithoutAssigneeInput
     comments?: CommentCreateNestedManyWithoutAuthorInput
     commentReactions?: CommentReactionCreateNestedManyWithoutUserInput
@@ -57000,6 +57153,7 @@ export namespace Prisma {
     image?: string
     emailVerified?: boolean
     emailVerifiedAt?: Date | string | null
+    userType?: $Enums.UserTypes
     status?: $Enums.AccountStatus
     failedLoginAttempts?: number
     lockUntil?: Date | string | null
@@ -57016,7 +57170,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     workspaces?: WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
-    projects?: ProjectUncheckedCreateNestedManyWithoutOwnerInput
+    projects?: ProjectUncheckedCreateNestedManyWithoutProject_managerInput
     tasks?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
     comments?: CommentUncheckedCreateNestedManyWithoutAuthorInput
     commentReactions?: CommentReactionUncheckedCreateNestedManyWithoutUserInput
@@ -57046,6 +57200,7 @@ export namespace Prisma {
     image?: string
     emailVerified?: boolean
     emailVerifiedAt?: Date | string | null
+    userType?: $Enums.UserTypes
     status?: $Enums.AccountStatus
     failedLoginAttempts?: number
     lockUntil?: Date | string | null
@@ -57062,7 +57217,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountCreateNestedManyWithoutUserInput
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     workspaces?: WorkspaceMemberCreateNestedManyWithoutUserInput
-    projects?: ProjectCreateNestedManyWithoutOwnerInput
+    projects?: ProjectCreateNestedManyWithoutProject_managerInput
     tasks?: TaskCreateNestedManyWithoutAssigneeInput
     comments?: CommentCreateNestedManyWithoutAuthorInput
     commentReactions?: CommentReactionCreateNestedManyWithoutUserInput
@@ -57087,6 +57242,7 @@ export namespace Prisma {
     image?: string
     emailVerified?: boolean
     emailVerifiedAt?: Date | string | null
+    userType?: $Enums.UserTypes
     status?: $Enums.AccountStatus
     failedLoginAttempts?: number
     lockUntil?: Date | string | null
@@ -57103,7 +57259,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     workspaces?: WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
-    projects?: ProjectUncheckedCreateNestedManyWithoutOwnerInput
+    projects?: ProjectUncheckedCreateNestedManyWithoutProject_managerInput
     tasks?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
     comments?: CommentUncheckedCreateNestedManyWithoutAuthorInput
     commentReactions?: CommentReactionUncheckedCreateNestedManyWithoutUserInput
@@ -57191,6 +57347,7 @@ export namespace Prisma {
     image?: StringFieldUpdateOperationsInput | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    userType?: EnumUserTypesFieldUpdateOperationsInput | $Enums.UserTypes
     status?: EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
     failedLoginAttempts?: IntFieldUpdateOperationsInput | number
     lockUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -57207,7 +57364,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountUpdateManyWithoutUserNestedInput
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     workspaces?: WorkspaceMemberUpdateManyWithoutUserNestedInput
-    projects?: ProjectUpdateManyWithoutOwnerNestedInput
+    projects?: ProjectUpdateManyWithoutProject_managerNestedInput
     tasks?: TaskUpdateManyWithoutAssigneeNestedInput
     comments?: CommentUpdateManyWithoutAuthorNestedInput
     commentReactions?: CommentReactionUpdateManyWithoutUserNestedInput
@@ -57232,6 +57389,7 @@ export namespace Prisma {
     image?: StringFieldUpdateOperationsInput | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    userType?: EnumUserTypesFieldUpdateOperationsInput | $Enums.UserTypes
     status?: EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
     failedLoginAttempts?: IntFieldUpdateOperationsInput | number
     lockUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -57248,7 +57406,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     workspaces?: WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
-    projects?: ProjectUncheckedUpdateManyWithoutOwnerNestedInput
+    projects?: ProjectUncheckedUpdateManyWithoutProject_managerNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
     comments?: CommentUncheckedUpdateManyWithoutAuthorNestedInput
     commentReactions?: CommentReactionUncheckedUpdateManyWithoutUserNestedInput
@@ -57284,6 +57442,7 @@ export namespace Prisma {
     image?: StringFieldUpdateOperationsInput | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    userType?: EnumUserTypesFieldUpdateOperationsInput | $Enums.UserTypes
     status?: EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
     failedLoginAttempts?: IntFieldUpdateOperationsInput | number
     lockUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -57300,7 +57459,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountUpdateManyWithoutUserNestedInput
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     workspaces?: WorkspaceMemberUpdateManyWithoutUserNestedInput
-    projects?: ProjectUpdateManyWithoutOwnerNestedInput
+    projects?: ProjectUpdateManyWithoutProject_managerNestedInput
     tasks?: TaskUpdateManyWithoutAssigneeNestedInput
     comments?: CommentUpdateManyWithoutAuthorNestedInput
     commentReactions?: CommentReactionUpdateManyWithoutUserNestedInput
@@ -57325,6 +57484,7 @@ export namespace Prisma {
     image?: StringFieldUpdateOperationsInput | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    userType?: EnumUserTypesFieldUpdateOperationsInput | $Enums.UserTypes
     status?: EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
     failedLoginAttempts?: IntFieldUpdateOperationsInput | number
     lockUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -57341,7 +57501,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     workspaces?: WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
-    projects?: ProjectUncheckedUpdateManyWithoutOwnerNestedInput
+    projects?: ProjectUncheckedUpdateManyWithoutProject_managerNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
     comments?: CommentUncheckedUpdateManyWithoutAuthorNestedInput
     commentReactions?: CommentReactionUncheckedUpdateManyWithoutUserNestedInput
@@ -57366,6 +57526,7 @@ export namespace Prisma {
     image?: string
     emailVerified?: boolean
     emailVerifiedAt?: Date | string | null
+    userType?: $Enums.UserTypes
     status?: $Enums.AccountStatus
     failedLoginAttempts?: number
     lockUntil?: Date | string | null
@@ -57382,7 +57543,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountCreateNestedManyWithoutUserInput
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     workspaces?: WorkspaceMemberCreateNestedManyWithoutUserInput
-    projects?: ProjectCreateNestedManyWithoutOwnerInput
+    projects?: ProjectCreateNestedManyWithoutProject_managerInput
     tasks?: TaskCreateNestedManyWithoutAssigneeInput
     comments?: CommentCreateNestedManyWithoutAuthorInput
     commentReactions?: CommentReactionCreateNestedManyWithoutUserInput
@@ -57407,6 +57568,7 @@ export namespace Prisma {
     image?: string
     emailVerified?: boolean
     emailVerifiedAt?: Date | string | null
+    userType?: $Enums.UserTypes
     status?: $Enums.AccountStatus
     failedLoginAttempts?: number
     lockUntil?: Date | string | null
@@ -57423,7 +57585,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     workspaces?: WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
-    projects?: ProjectUncheckedCreateNestedManyWithoutOwnerInput
+    projects?: ProjectUncheckedCreateNestedManyWithoutProject_managerInput
     tasks?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
     comments?: CommentUncheckedCreateNestedManyWithoutAuthorInput
     commentReactions?: CommentReactionUncheckedCreateNestedManyWithoutUserInput
@@ -57535,6 +57697,7 @@ export namespace Prisma {
     image?: StringFieldUpdateOperationsInput | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    userType?: EnumUserTypesFieldUpdateOperationsInput | $Enums.UserTypes
     status?: EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
     failedLoginAttempts?: IntFieldUpdateOperationsInput | number
     lockUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -57551,7 +57714,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountUpdateManyWithoutUserNestedInput
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     workspaces?: WorkspaceMemberUpdateManyWithoutUserNestedInput
-    projects?: ProjectUpdateManyWithoutOwnerNestedInput
+    projects?: ProjectUpdateManyWithoutProject_managerNestedInput
     tasks?: TaskUpdateManyWithoutAssigneeNestedInput
     comments?: CommentUpdateManyWithoutAuthorNestedInput
     commentReactions?: CommentReactionUpdateManyWithoutUserNestedInput
@@ -57576,6 +57739,7 @@ export namespace Prisma {
     image?: StringFieldUpdateOperationsInput | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    userType?: EnumUserTypesFieldUpdateOperationsInput | $Enums.UserTypes
     status?: EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
     failedLoginAttempts?: IntFieldUpdateOperationsInput | number
     lockUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -57592,7 +57756,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     workspaces?: WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
-    projects?: ProjectUncheckedUpdateManyWithoutOwnerNestedInput
+    projects?: ProjectUncheckedUpdateManyWithoutProject_managerNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
     comments?: CommentUncheckedUpdateManyWithoutAuthorNestedInput
     commentReactions?: CommentReactionUncheckedUpdateManyWithoutUserNestedInput
@@ -57713,6 +57877,7 @@ export namespace Prisma {
     image?: string
     emailVerified?: boolean
     emailVerifiedAt?: Date | string | null
+    userType?: $Enums.UserTypes
     status?: $Enums.AccountStatus
     failedLoginAttempts?: number
     lockUntil?: Date | string | null
@@ -57729,7 +57894,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountCreateNestedManyWithoutUserInput
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     workspaces?: WorkspaceMemberCreateNestedManyWithoutUserInput
-    projects?: ProjectCreateNestedManyWithoutOwnerInput
+    projects?: ProjectCreateNestedManyWithoutProject_managerInput
     tasks?: TaskCreateNestedManyWithoutAssigneeInput
     comments?: CommentCreateNestedManyWithoutAuthorInput
     commentReactions?: CommentReactionCreateNestedManyWithoutUserInput
@@ -57754,6 +57919,7 @@ export namespace Prisma {
     image?: string
     emailVerified?: boolean
     emailVerifiedAt?: Date | string | null
+    userType?: $Enums.UserTypes
     status?: $Enums.AccountStatus
     failedLoginAttempts?: number
     lockUntil?: Date | string | null
@@ -57770,7 +57936,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     workspaces?: WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
-    projects?: ProjectUncheckedCreateNestedManyWithoutOwnerInput
+    projects?: ProjectUncheckedCreateNestedManyWithoutProject_managerInput
     tasks?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
     comments?: CommentUncheckedCreateNestedManyWithoutAuthorInput
     commentReactions?: CommentReactionUncheckedCreateNestedManyWithoutUserInput
@@ -57878,6 +58044,7 @@ export namespace Prisma {
     image?: StringFieldUpdateOperationsInput | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    userType?: EnumUserTypesFieldUpdateOperationsInput | $Enums.UserTypes
     status?: EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
     failedLoginAttempts?: IntFieldUpdateOperationsInput | number
     lockUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -57894,7 +58061,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountUpdateManyWithoutUserNestedInput
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     workspaces?: WorkspaceMemberUpdateManyWithoutUserNestedInput
-    projects?: ProjectUpdateManyWithoutOwnerNestedInput
+    projects?: ProjectUpdateManyWithoutProject_managerNestedInput
     tasks?: TaskUpdateManyWithoutAssigneeNestedInput
     comments?: CommentUpdateManyWithoutAuthorNestedInput
     commentReactions?: CommentReactionUpdateManyWithoutUserNestedInput
@@ -57919,6 +58086,7 @@ export namespace Prisma {
     image?: StringFieldUpdateOperationsInput | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    userType?: EnumUserTypesFieldUpdateOperationsInput | $Enums.UserTypes
     status?: EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
     failedLoginAttempts?: IntFieldUpdateOperationsInput | number
     lockUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -57935,7 +58103,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     workspaces?: WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
-    projects?: ProjectUncheckedUpdateManyWithoutOwnerNestedInput
+    projects?: ProjectUncheckedUpdateManyWithoutProject_managerNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
     comments?: CommentUncheckedUpdateManyWithoutAuthorNestedInput
     commentReactions?: CommentReactionUncheckedUpdateManyWithoutUserNestedInput
@@ -58042,6 +58210,7 @@ export namespace Prisma {
     image?: string
     emailVerified?: boolean
     emailVerifiedAt?: Date | string | null
+    userType?: $Enums.UserTypes
     status?: $Enums.AccountStatus
     failedLoginAttempts?: number
     lockUntil?: Date | string | null
@@ -58058,7 +58227,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountCreateNestedManyWithoutUserInput
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     workspaces?: WorkspaceMemberCreateNestedManyWithoutUserInput
-    projects?: ProjectCreateNestedManyWithoutOwnerInput
+    projects?: ProjectCreateNestedManyWithoutProject_managerInput
     tasks?: TaskCreateNestedManyWithoutAssigneeInput
     comments?: CommentCreateNestedManyWithoutAuthorInput
     commentReactions?: CommentReactionCreateNestedManyWithoutUserInput
@@ -58083,6 +58252,7 @@ export namespace Prisma {
     image?: string
     emailVerified?: boolean
     emailVerifiedAt?: Date | string | null
+    userType?: $Enums.UserTypes
     status?: $Enums.AccountStatus
     failedLoginAttempts?: number
     lockUntil?: Date | string | null
@@ -58099,7 +58269,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     workspaces?: WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
-    projects?: ProjectUncheckedCreateNestedManyWithoutOwnerInput
+    projects?: ProjectUncheckedCreateNestedManyWithoutProject_managerInput
     tasks?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
     comments?: CommentUncheckedCreateNestedManyWithoutAuthorInput
     commentReactions?: CommentReactionUncheckedCreateNestedManyWithoutUserInput
@@ -58140,6 +58310,7 @@ export namespace Prisma {
     image?: StringFieldUpdateOperationsInput | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    userType?: EnumUserTypesFieldUpdateOperationsInput | $Enums.UserTypes
     status?: EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
     failedLoginAttempts?: IntFieldUpdateOperationsInput | number
     lockUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -58156,7 +58327,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountUpdateManyWithoutUserNestedInput
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     workspaces?: WorkspaceMemberUpdateManyWithoutUserNestedInput
-    projects?: ProjectUpdateManyWithoutOwnerNestedInput
+    projects?: ProjectUpdateManyWithoutProject_managerNestedInput
     tasks?: TaskUpdateManyWithoutAssigneeNestedInput
     comments?: CommentUpdateManyWithoutAuthorNestedInput
     commentReactions?: CommentReactionUpdateManyWithoutUserNestedInput
@@ -58181,6 +58352,7 @@ export namespace Prisma {
     image?: StringFieldUpdateOperationsInput | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    userType?: EnumUserTypesFieldUpdateOperationsInput | $Enums.UserTypes
     status?: EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
     failedLoginAttempts?: IntFieldUpdateOperationsInput | number
     lockUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -58197,7 +58369,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     workspaces?: WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
-    projects?: ProjectUncheckedUpdateManyWithoutOwnerNestedInput
+    projects?: ProjectUncheckedUpdateManyWithoutProject_managerNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
     comments?: CommentUncheckedUpdateManyWithoutAuthorNestedInput
     commentReactions?: CommentReactionUncheckedUpdateManyWithoutUserNestedInput
@@ -58222,6 +58394,7 @@ export namespace Prisma {
     image?: string
     emailVerified?: boolean
     emailVerifiedAt?: Date | string | null
+    userType?: $Enums.UserTypes
     status?: $Enums.AccountStatus
     failedLoginAttempts?: number
     lockUntil?: Date | string | null
@@ -58238,7 +58411,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountCreateNestedManyWithoutUserInput
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     workspaces?: WorkspaceMemberCreateNestedManyWithoutUserInput
-    projects?: ProjectCreateNestedManyWithoutOwnerInput
+    projects?: ProjectCreateNestedManyWithoutProject_managerInput
     tasks?: TaskCreateNestedManyWithoutAssigneeInput
     comments?: CommentCreateNestedManyWithoutAuthorInput
     commentReactions?: CommentReactionCreateNestedManyWithoutUserInput
@@ -58263,6 +58436,7 @@ export namespace Prisma {
     image?: string
     emailVerified?: boolean
     emailVerifiedAt?: Date | string | null
+    userType?: $Enums.UserTypes
     status?: $Enums.AccountStatus
     failedLoginAttempts?: number
     lockUntil?: Date | string | null
@@ -58279,7 +58453,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     workspaces?: WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
-    projects?: ProjectUncheckedCreateNestedManyWithoutOwnerInput
+    projects?: ProjectUncheckedCreateNestedManyWithoutProject_managerInput
     tasks?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
     comments?: CommentUncheckedCreateNestedManyWithoutAuthorInput
     commentReactions?: CommentReactionUncheckedCreateNestedManyWithoutUserInput
@@ -58320,6 +58494,7 @@ export namespace Prisma {
     image?: StringFieldUpdateOperationsInput | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    userType?: EnumUserTypesFieldUpdateOperationsInput | $Enums.UserTypes
     status?: EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
     failedLoginAttempts?: IntFieldUpdateOperationsInput | number
     lockUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -58336,7 +58511,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountUpdateManyWithoutUserNestedInput
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     workspaces?: WorkspaceMemberUpdateManyWithoutUserNestedInput
-    projects?: ProjectUpdateManyWithoutOwnerNestedInput
+    projects?: ProjectUpdateManyWithoutProject_managerNestedInput
     tasks?: TaskUpdateManyWithoutAssigneeNestedInput
     comments?: CommentUpdateManyWithoutAuthorNestedInput
     commentReactions?: CommentReactionUpdateManyWithoutUserNestedInput
@@ -58361,6 +58536,7 @@ export namespace Prisma {
     image?: StringFieldUpdateOperationsInput | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    userType?: EnumUserTypesFieldUpdateOperationsInput | $Enums.UserTypes
     status?: EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
     failedLoginAttempts?: IntFieldUpdateOperationsInput | number
     lockUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -58377,7 +58553,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     workspaces?: WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
-    projects?: ProjectUncheckedUpdateManyWithoutOwnerNestedInput
+    projects?: ProjectUncheckedUpdateManyWithoutProject_managerNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
     comments?: CommentUncheckedUpdateManyWithoutAuthorNestedInput
     commentReactions?: CommentReactionUncheckedUpdateManyWithoutUserNestedInput
@@ -58402,6 +58578,7 @@ export namespace Prisma {
     image?: string
     emailVerified?: boolean
     emailVerifiedAt?: Date | string | null
+    userType?: $Enums.UserTypes
     status?: $Enums.AccountStatus
     failedLoginAttempts?: number
     lockUntil?: Date | string | null
@@ -58418,7 +58595,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountCreateNestedManyWithoutUserInput
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     workspaces?: WorkspaceMemberCreateNestedManyWithoutUserInput
-    projects?: ProjectCreateNestedManyWithoutOwnerInput
+    projects?: ProjectCreateNestedManyWithoutProject_managerInput
     tasks?: TaskCreateNestedManyWithoutAssigneeInput
     comments?: CommentCreateNestedManyWithoutAuthorInput
     commentReactions?: CommentReactionCreateNestedManyWithoutUserInput
@@ -58443,6 +58620,7 @@ export namespace Prisma {
     image?: string
     emailVerified?: boolean
     emailVerifiedAt?: Date | string | null
+    userType?: $Enums.UserTypes
     status?: $Enums.AccountStatus
     failedLoginAttempts?: number
     lockUntil?: Date | string | null
@@ -58459,7 +58637,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     workspaces?: WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
-    projects?: ProjectUncheckedCreateNestedManyWithoutOwnerInput
+    projects?: ProjectUncheckedCreateNestedManyWithoutProject_managerInput
     tasks?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
     comments?: CommentUncheckedCreateNestedManyWithoutAuthorInput
     commentReactions?: CommentReactionUncheckedCreateNestedManyWithoutUserInput
@@ -58588,6 +58766,7 @@ export namespace Prisma {
     image?: StringFieldUpdateOperationsInput | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    userType?: EnumUserTypesFieldUpdateOperationsInput | $Enums.UserTypes
     status?: EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
     failedLoginAttempts?: IntFieldUpdateOperationsInput | number
     lockUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -58604,7 +58783,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountUpdateManyWithoutUserNestedInput
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     workspaces?: WorkspaceMemberUpdateManyWithoutUserNestedInput
-    projects?: ProjectUpdateManyWithoutOwnerNestedInput
+    projects?: ProjectUpdateManyWithoutProject_managerNestedInput
     tasks?: TaskUpdateManyWithoutAssigneeNestedInput
     comments?: CommentUpdateManyWithoutAuthorNestedInput
     commentReactions?: CommentReactionUpdateManyWithoutUserNestedInput
@@ -58629,6 +58808,7 @@ export namespace Prisma {
     image?: StringFieldUpdateOperationsInput | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    userType?: EnumUserTypesFieldUpdateOperationsInput | $Enums.UserTypes
     status?: EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
     failedLoginAttempts?: IntFieldUpdateOperationsInput | number
     lockUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -58645,7 +58825,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     workspaces?: WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
-    projects?: ProjectUncheckedUpdateManyWithoutOwnerNestedInput
+    projects?: ProjectUncheckedUpdateManyWithoutProject_managerNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
     comments?: CommentUncheckedUpdateManyWithoutAuthorNestedInput
     commentReactions?: CommentReactionUncheckedUpdateManyWithoutUserNestedInput
@@ -59195,6 +59375,7 @@ export namespace Prisma {
     image?: string
     emailVerified?: boolean
     emailVerifiedAt?: Date | string | null
+    userType?: $Enums.UserTypes
     status?: $Enums.AccountStatus
     failedLoginAttempts?: number
     lockUntil?: Date | string | null
@@ -59211,7 +59392,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountCreateNestedManyWithoutUserInput
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     workspaces?: WorkspaceMemberCreateNestedManyWithoutUserInput
-    projects?: ProjectCreateNestedManyWithoutOwnerInput
+    projects?: ProjectCreateNestedManyWithoutProject_managerInput
     tasks?: TaskCreateNestedManyWithoutAssigneeInput
     comments?: CommentCreateNestedManyWithoutAuthorInput
     commentReads?: CommentReadCreateNestedManyWithoutUserInput
@@ -59236,6 +59417,7 @@ export namespace Prisma {
     image?: string
     emailVerified?: boolean
     emailVerifiedAt?: Date | string | null
+    userType?: $Enums.UserTypes
     status?: $Enums.AccountStatus
     failedLoginAttempts?: number
     lockUntil?: Date | string | null
@@ -59252,7 +59434,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     workspaces?: WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
-    projects?: ProjectUncheckedCreateNestedManyWithoutOwnerInput
+    projects?: ProjectUncheckedCreateNestedManyWithoutProject_managerInput
     tasks?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
     comments?: CommentUncheckedCreateNestedManyWithoutAuthorInput
     commentReads?: CommentReadUncheckedCreateNestedManyWithoutUserInput
@@ -59340,6 +59522,7 @@ export namespace Prisma {
     image?: StringFieldUpdateOperationsInput | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    userType?: EnumUserTypesFieldUpdateOperationsInput | $Enums.UserTypes
     status?: EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
     failedLoginAttempts?: IntFieldUpdateOperationsInput | number
     lockUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -59356,7 +59539,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountUpdateManyWithoutUserNestedInput
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     workspaces?: WorkspaceMemberUpdateManyWithoutUserNestedInput
-    projects?: ProjectUpdateManyWithoutOwnerNestedInput
+    projects?: ProjectUpdateManyWithoutProject_managerNestedInput
     tasks?: TaskUpdateManyWithoutAssigneeNestedInput
     comments?: CommentUpdateManyWithoutAuthorNestedInput
     commentReads?: CommentReadUpdateManyWithoutUserNestedInput
@@ -59381,6 +59564,7 @@ export namespace Prisma {
     image?: StringFieldUpdateOperationsInput | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    userType?: EnumUserTypesFieldUpdateOperationsInput | $Enums.UserTypes
     status?: EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
     failedLoginAttempts?: IntFieldUpdateOperationsInput | number
     lockUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -59397,7 +59581,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     workspaces?: WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
-    projects?: ProjectUncheckedUpdateManyWithoutOwnerNestedInput
+    projects?: ProjectUncheckedUpdateManyWithoutProject_managerNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
     comments?: CommentUncheckedUpdateManyWithoutAuthorNestedInput
     commentReads?: CommentReadUncheckedUpdateManyWithoutUserNestedInput
@@ -59463,6 +59647,7 @@ export namespace Prisma {
     image?: string
     emailVerified?: boolean
     emailVerifiedAt?: Date | string | null
+    userType?: $Enums.UserTypes
     status?: $Enums.AccountStatus
     failedLoginAttempts?: number
     lockUntil?: Date | string | null
@@ -59479,7 +59664,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountCreateNestedManyWithoutUserInput
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     workspaces?: WorkspaceMemberCreateNestedManyWithoutUserInput
-    projects?: ProjectCreateNestedManyWithoutOwnerInput
+    projects?: ProjectCreateNestedManyWithoutProject_managerInput
     tasks?: TaskCreateNestedManyWithoutAssigneeInput
     comments?: CommentCreateNestedManyWithoutAuthorInput
     commentReactions?: CommentReactionCreateNestedManyWithoutUserInput
@@ -59504,6 +59689,7 @@ export namespace Prisma {
     image?: string
     emailVerified?: boolean
     emailVerifiedAt?: Date | string | null
+    userType?: $Enums.UserTypes
     status?: $Enums.AccountStatus
     failedLoginAttempts?: number
     lockUntil?: Date | string | null
@@ -59520,7 +59706,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     workspaces?: WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
-    projects?: ProjectUncheckedCreateNestedManyWithoutOwnerInput
+    projects?: ProjectUncheckedCreateNestedManyWithoutProject_managerInput
     tasks?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
     comments?: CommentUncheckedCreateNestedManyWithoutAuthorInput
     commentReactions?: CommentReactionUncheckedCreateNestedManyWithoutUserInput
@@ -59608,6 +59794,7 @@ export namespace Prisma {
     image?: StringFieldUpdateOperationsInput | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    userType?: EnumUserTypesFieldUpdateOperationsInput | $Enums.UserTypes
     status?: EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
     failedLoginAttempts?: IntFieldUpdateOperationsInput | number
     lockUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -59624,7 +59811,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountUpdateManyWithoutUserNestedInput
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     workspaces?: WorkspaceMemberUpdateManyWithoutUserNestedInput
-    projects?: ProjectUpdateManyWithoutOwnerNestedInput
+    projects?: ProjectUpdateManyWithoutProject_managerNestedInput
     tasks?: TaskUpdateManyWithoutAssigneeNestedInput
     comments?: CommentUpdateManyWithoutAuthorNestedInput
     commentReactions?: CommentReactionUpdateManyWithoutUserNestedInput
@@ -59649,6 +59836,7 @@ export namespace Prisma {
     image?: StringFieldUpdateOperationsInput | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    userType?: EnumUserTypesFieldUpdateOperationsInput | $Enums.UserTypes
     status?: EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
     failedLoginAttempts?: IntFieldUpdateOperationsInput | number
     lockUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -59665,7 +59853,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     workspaces?: WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
-    projects?: ProjectUncheckedUpdateManyWithoutOwnerNestedInput
+    projects?: ProjectUncheckedUpdateManyWithoutProject_managerNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
     comments?: CommentUncheckedUpdateManyWithoutAuthorNestedInput
     commentReactions?: CommentReactionUncheckedUpdateManyWithoutUserNestedInput
@@ -59696,7 +59884,7 @@ export namespace Prisma {
     deletedAt?: Date | string | null
     deletedById?: string | null
     members?: ProjectMemberCreateNestedManyWithoutProjectInput
-    owner: UserCreateNestedOneWithoutProjectsInput
+    project_manager: UserCreateNestedOneWithoutProjectsInput
     workspace: WorkspaceCreateNestedOneWithoutProjectsInput
     tasks?: TaskCreateNestedManyWithoutProjectInput
   }
@@ -59709,7 +59897,7 @@ export namespace Prisma {
     status?: $Enums.ProjectStatus
     start_date?: Date | string | null
     end_date?: Date | string | null
-    team_lead: string
+    manager_id: string
     workspaceId: string
     progress?: number
     createdAt?: Date | string
@@ -59809,7 +59997,7 @@ export namespace Prisma {
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deletedById?: NullableStringFieldUpdateOperationsInput | string | null
     members?: ProjectMemberUpdateManyWithoutProjectNestedInput
-    owner?: UserUpdateOneRequiredWithoutProjectsNestedInput
+    project_manager?: UserUpdateOneRequiredWithoutProjectsNestedInput
     workspace?: WorkspaceUpdateOneRequiredWithoutProjectsNestedInput
     tasks?: TaskUpdateManyWithoutProjectNestedInput
   }
@@ -59822,7 +60010,7 @@ export namespace Prisma {
     status?: EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
     start_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     end_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    team_lead?: StringFieldUpdateOperationsInput | string
+    manager_id?: StringFieldUpdateOperationsInput | string
     workspaceId?: StringFieldUpdateOperationsInput | string
     progress?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -60188,7 +60376,7 @@ export namespace Prisma {
     joinedAt?: Date | string
   }
 
-  export type ProjectCreateManyOwnerInput = {
+  export type ProjectCreateManyProject_managerInput = {
     id?: string
     name: string
     description?: string | null
@@ -60585,7 +60773,7 @@ export namespace Prisma {
     joinedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type ProjectUpdateWithoutOwnerInput = {
+  export type ProjectUpdateWithoutProject_managerInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
@@ -60604,7 +60792,7 @@ export namespace Prisma {
     attachments?: ProjectAttachmentUpdateManyWithoutProjectNestedInput
   }
 
-  export type ProjectUncheckedUpdateWithoutOwnerInput = {
+  export type ProjectUncheckedUpdateWithoutProject_managerInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
@@ -60623,7 +60811,7 @@ export namespace Prisma {
     attachments?: ProjectAttachmentUncheckedUpdateManyWithoutProjectNestedInput
   }
 
-  export type ProjectUncheckedUpdateManyWithoutOwnerInput = {
+  export type ProjectUncheckedUpdateManyWithoutProject_managerInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
@@ -61158,6 +61346,7 @@ export namespace Prisma {
     image?: string
     emailVerified?: boolean
     emailVerifiedAt?: Date | string | null
+    userType?: $Enums.UserTypes
     status?: $Enums.AccountStatus
     failedLoginAttempts?: number
     lockUntil?: Date | string | null
@@ -61188,6 +61377,7 @@ export namespace Prisma {
     image?: StringFieldUpdateOperationsInput | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    userType?: EnumUserTypesFieldUpdateOperationsInput | $Enums.UserTypes
     status?: EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
     failedLoginAttempts?: IntFieldUpdateOperationsInput | number
     lockUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -61203,7 +61393,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountUpdateManyWithoutUserNestedInput
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     workspaces?: WorkspaceMemberUpdateManyWithoutUserNestedInput
-    projects?: ProjectUpdateManyWithoutOwnerNestedInput
+    projects?: ProjectUpdateManyWithoutProject_managerNestedInput
     tasks?: TaskUpdateManyWithoutAssigneeNestedInput
     comments?: CommentUpdateManyWithoutAuthorNestedInput
     commentReactions?: CommentReactionUpdateManyWithoutUserNestedInput
@@ -61229,6 +61419,7 @@ export namespace Prisma {
     image?: StringFieldUpdateOperationsInput | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    userType?: EnumUserTypesFieldUpdateOperationsInput | $Enums.UserTypes
     status?: EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
     failedLoginAttempts?: IntFieldUpdateOperationsInput | number
     lockUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -61244,7 +61435,7 @@ export namespace Prisma {
     oauthAccounts?: OAuthAccountUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     workspaces?: WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
-    projects?: ProjectUncheckedUpdateManyWithoutOwnerNestedInput
+    projects?: ProjectUncheckedUpdateManyWithoutProject_managerNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
     comments?: CommentUncheckedUpdateManyWithoutAuthorNestedInput
     commentReactions?: CommentReactionUncheckedUpdateManyWithoutUserNestedInput
@@ -61270,6 +61461,7 @@ export namespace Prisma {
     image?: StringFieldUpdateOperationsInput | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    userType?: EnumUserTypesFieldUpdateOperationsInput | $Enums.UserTypes
     status?: EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
     failedLoginAttempts?: IntFieldUpdateOperationsInput | number
     lockUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -61362,7 +61554,7 @@ export namespace Prisma {
     status?: $Enums.ProjectStatus
     start_date?: Date | string | null
     end_date?: Date | string | null
-    team_lead: string
+    manager_id: string
     progress?: number
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -61495,7 +61687,7 @@ export namespace Prisma {
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deletedById?: NullableStringFieldUpdateOperationsInput | string | null
     members?: ProjectMemberUpdateManyWithoutProjectNestedInput
-    owner?: UserUpdateOneRequiredWithoutProjectsNestedInput
+    project_manager?: UserUpdateOneRequiredWithoutProjectsNestedInput
     tasks?: TaskUpdateManyWithoutProjectNestedInput
     attachments?: ProjectAttachmentUpdateManyWithoutProjectNestedInput
   }
@@ -61508,7 +61700,7 @@ export namespace Prisma {
     status?: EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
     start_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     end_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    team_lead?: StringFieldUpdateOperationsInput | string
+    manager_id?: StringFieldUpdateOperationsInput | string
     progress?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -61527,7 +61719,7 @@ export namespace Prisma {
     status?: EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
     start_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     end_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    team_lead?: StringFieldUpdateOperationsInput | string
+    manager_id?: StringFieldUpdateOperationsInput | string
     progress?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string

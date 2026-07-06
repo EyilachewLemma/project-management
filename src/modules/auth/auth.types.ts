@@ -1,6 +1,7 @@
 export interface AccessTokenPayload {
   sub: string;
   email: string;
+  workspaceId?: string;
   name: string;
 }
 

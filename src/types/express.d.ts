@@ -1,5 +1,3 @@
-import "express";
-
 declare global {
   namespace Express {
     interface Request {
@@ -15,6 +13,11 @@ declare global {
             id: string;
             name: string;
           }[]
+      };
+       workspaceMember?: {
+        userId: string;
+        roleId: string;
+        workspaceId: string;
       };
     }
   }

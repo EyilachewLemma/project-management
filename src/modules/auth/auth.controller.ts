@@ -4,18 +4,6 @@ import { ApiError } from "../../utils/ApiError";
 import { authRepository } from "./auth.repository";
 
 export class AuthController {
-  async register(req: Request,res: Response ) {
-    const result = await authService.register(req.body );
-
-    return res.status(201).json({
-      success: true,
-      message: "Registration successful. Please verify your email.",
-      data: {
-        userId: result.user.id,
-        verificationToken: result.verificationToken,
-      },
-    });
-  }
   async verifyEmail(req: Request,res: Response) {
     const metadata: { ipAddress: string | null; userAgent: string | null } = {ipAddress:req.ip || null,userAgent:req.headers["user-agent"] as string || null,};
      await authService.verifyEmail(req.body,metadata);
